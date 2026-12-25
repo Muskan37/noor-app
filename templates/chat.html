@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Noor · কথা বলুন · Chat{% endblock %}
+
+{% block content %}
+<div class="chat-wrap">
+  <!-- top control strip (collapsible so the conversation gets the space) -->
+  <details class="chat-settings card" id="chatSettings">
+    <summary>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span class="bn">ভাষা · মোড · ধর্ম</span><span class="en">Language · Mode · Faith</span>
+      <span class="summary-chev" aria-hidden="true">⌄</span>
+    </summary>
+  <div class="chat-controls">
+    <div class="control-group">
+      <label for="cLang" class="control-label">ভাষা · Language</label>
+      <select id="cLang" class="select" data-persist="language">
+        <option value="auto">Auto · স্বয়ংক্রিয়</option>
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="cMode" class="control-label">মুড · Mode</label>
+      <select id="cMode" class="select" data-persist="mode">
+        <option value="holistic">Holistic · সম্পূর্ণ</option>
+        <option value="science">Science only · শুধু সায়েন্স</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="cFaith" class="control-label">ধর্ম · Faith</label>
+      <select id="cFaith" class="select" data-persist="faith">
+        <option value="none">None · কোনোটাই নয়</option>
+        <option value="islam">Islam</option>
+        <option value="hinduism">Hinduism</option>
+        <option value="buddhism">Buddhism</option>
+        <option value="christianity">Christianity</option>
+      </select>
+    </div>
+  </div>
+  </details>
+
+  <!-- crisis banner (hidden by default, shown when safety.show_help fires) -->
+  <div class="crisis-banner" id="crisisBanner" hidden aria-live="assertive">
+    <div class="crisis-banner-inner">
+      <p class="crisis-banner-title">
+        <span class="bn">আপনি একা নন। একজন মানুষের কণ্ঠ এখনই পান।</span>
+        <span class="en">You are not alone. Reach a human voice right now.</span>
+      </p>
+      <div class="crisis-phones" id="crisisPhones"><!-- filled by JS --></div>
+      <a href="{{ url_for('noor.resources_page') }}#crisis" class="btn btn-crisis">
+        <span class="bn">সব হেল্পলাইন দেখুন</span>
+        <span class="en">See all helplines</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- chat transcript -->
+  <div class="chat-log card" id="chatLog" aria-live="polite" aria-label="Conversation">
+    <div class="msg msg-bot">
+      <div class="msg-avatar" aria-hidden="true">🕊️</div>
+      <div class="msg-bubble greet">
+        <p class="bn">আপনার মন আজ কেমন? যা ভারী লাগছে, বলুন। আমি এখানে আছি।</p>
+        <p class="en">How is your heart today? Tell me what feels heavy. I'm here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- typing indicator -->
+  <div class="typing" id="typing" hidden>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="bn">নূর ভাবছে…</span>
+    <span class="en">Noor is thinking…</span>
+  </div>
+
+  <!-- quick starters (hidden once the conversation has started) -->
+  <div class="suggestions" id="suggestions">
+    <button type="button" class="suggestion" data-bn="আমার খুব দুশ্চিন্তা হচ্ছে" data-en="I'm feeling really anxious">😟 <span class="bn">দুশ্চিন্তা হচ্ছে</span><span class="en">Feeling anxious</span></button>
+    <button type="button" class="suggestion" data-bn="খুব একা লাগছে" data-en="I feel lonely">🌧️ <span class="bn">একা লাগছে</span><span class="en">Feeling lonely</span></button>
+    <button type="button" class="suggestion" data-bn="রাতে ঘুম আসছে না" data-en="I can't sleep at night">🌙 <span class="bn">ঘুম আসছে না</span><span class="en">Can't sleep</span></button>
+    <button type="button" class="suggestion" data-bn="পড়াশোনা নিয়ে খুব চাপে আছি" data-en="I'm stressed about my studies">📚 <span class="bn">পড়ার চাপ</span><span class="en">Study stress</span></button>
+    <button type="button" class="suggestion" data-bn="শুধু একটু কথা বলতে চাই" data-en="I just want to talk">💬 <span class="bn">শুধু কথা বলতে চাই</span><span class="en">Just want to talk</span></button>
+  </div>
+
+  <!-- input area -->
+  <form class="chat-input" id="chatForm" autocomplete="off">
+    <textarea id="msgInput" class="msg-input"
+      rows="1" maxlength="2000"
+      placeholder="যা মনে আসছে, লিখুন… · Type what's on your mind…"
+      aria-label="Message"></textarea>
+    <button type="submit" class="btn btn-primary send-btn" id="sendBtn" aria-label="পাঠান · Send">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-5 15-3-6z"/><path d="M11 14l8-9"/></svg>
+    </button>
+  </form>
+
+  <div class="chat-foot">
+    <button class="btn btn-ghost btn-sm prev-btn" id="prevChatsBtn" type="button">
+      🔒 <span class="bn">আগের কথা</span><span class="en">Previous chats</span>
+      <span class="count-badge" id="prevChatsCount"></span>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="newChatBtn" type="button">
+      <span class="bn">＋ নতুন কথা</span><span class="en">＋ New chat</span>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="actionPlanBtn">
+      <span class="bn">এই কথার সারাংশ ও পরবর্তী পদক্ষেপ</span>
+      <span class="en">Summarize & next steps</span>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="clearChatBtn">
+      <span class="bn">কথা মুছুন</span>
+      <span class="en">Clear conversation</span>
+    </button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vault.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lockui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

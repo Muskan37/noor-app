@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Noor — একটি ফ্রি, গোপনীয়, ওয়েব-ভিত্তিক AI সঙ্গী। আপনার মন আজ কেমন? Bangla + English.">
+  <meta name="theme-color" content="#0E1318">
+
+  <!-- PWA -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/favicon-64.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+
+  <!-- Fonts are self-hosted (static/fonts) — no third-party request. -->
+  <link rel="preload" href="{{ url_for('static', filename='fonts/quicksand-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <title>{% block title %}Noor — আপনার মন আজ কেমন?{% endblock %}</title>
+</head>
+<body>
+  {%- set ep = request.endpoint or '' -%}
+  {%- macro icon(name) -%}
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    {%- if name == 'chat' -%}<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/>
+    {%- elif name == 'breathe' -%}<path d="M3 9h10.5a2.5 2.5 0 1 0-2.5-2.5M3 13h15a3 3 0 1 1-3 3M3 17h6"/>
+    {%- elif name == 'leaf' -%}<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>
+    {%- elif name == 'mood' -%}<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 10h.01M15 10h.01"/>
+    {%- elif name == 'help' -%}<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+    {%- elif name == 'settings' -%}<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>
+    {%- elif name == 'info' -%}<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>
+    {%- elif name == 'home' -%}<path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5"/>
+    {%- elif name == 'menu' -%}<path d="M4 7h16M4 12h16M4 17h10"/>
+    {%- elif name == 'moon' -%}<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>
+    {%- elif name == 'close' -%}<path d="M6 6l12 12M18 6L6 18"/>
+    {%- elif name == 'more' -%}<path d="M6 9l6 6 6-6"/>
+    {%- endif -%}
+  </svg>
+  {%- endmacro -%}
+  {%- set main_links = [
+      ('noor.chat', 'chat', 'কথা বলুন', 'Chat'),
+      ('noor.breathe_page', 'breathe', 'শ্বাস', 'Breathe'),
+      ('noor.exercises_page', 'leaf', 'অনুশীলন', 'Exercises'),
+      ('noor.mood_page', 'mood', 'মুড', 'Mood'),
+      ('noor.resources_page', 'help', 'হেল্পলাইন', 'Helplines'),
+  ] -%}
+  {%- set more_links = [
+      ('noor.settings_page', 'settings', 'সেটিংস', 'Settings'),
+      ('noor.about', 'info', 'পরিচিতি', 'About'),
+  ] -%}
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Soft animated background (decorative) -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar" id="topbar">
+    <div class="nav container">
+      <a href="{{ url_for('noor.index') }}" class="brand" aria-label="Noor home">
+        <img class="brand-logo" src="{{ url_for('static', filename='icons/logo-mark.png') }}"
+             alt="" width="40" height="40" aria-hidden="true">
+        <span class="brand-word">Noor</span>
+        <span class="brand-sub">নূর</span>
+      </a>
+
+      <!-- Desktop menu bar -->
+      <nav class="menu" aria-label="Main menu">
+        <ul class="menu-list">
+          {% for ep_name, ic, bn, en in main_links %}
+          <li><a href="{{ url_for(ep_name) }}" class="menu-link{% if ep == ep_name %} active{% endif %}"
+                 {% if ep == ep_name %}aria-current="page"{% endif %}>
+            {{ icon(ic) }}<span class="bn">{{ bn }}</span><span class="en">{{ en }}</span></a></li>
+          {% endfor %}
+          <li class="menu-more">
+            <button type="button" class="menu-link more-btn{% if ep in ['noor.settings_page','noor.about'] %} active{% endif %}"
+                    id="moreBtn" aria-expanded="false" aria-controls="moreMenu">
+              <span class="bn">আরও</span><span class="en">More</span>{{ icon('more') }}
+            </button>
+            <ul class="more-menu" id="moreMenu" hidden>
+              {% for ep_name, ic, bn, en in more_links %}
+              <li><a href="{{ url_for(ep_name) }}" class="more-link{% if ep == ep_name %} active{% endif %}">
+                {{ icon(ic) }}<span class="bn">{{ bn }}</span><span class="en">{{ en }}</span></a></li>
+              {% endfor %}
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-switch" id="langSwitch" aria-label="ভাষা বদলান · Switch language">
+          <span class="lang-opt" data-l="bn">বাং</span><span class="lang-opt" data-l="en">EN</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="থিম বদলান · Toggle theme">{{ icon('moon') }}</button>
+        <!-- Always-visible help button: part of the bar, never overlaps it -->
+        <a href="{{ url_for('noor.resources_page') }}#crisis" class="help-btn" id="crisisPill"
+           aria-label="আমি এখন সাহায্য চাই — হেল্পলাইন দেখুন / I need help now — see helplines">
+          <span class="crisis-dot" aria-hidden="true"></span>
+          <span class="bn">সাহায্য</span><span class="en">Get help</span>
+        </a>
+        <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-expanded="false"
+                aria-controls="navDrawer" aria-label="মেনু · Menu">{{ icon('menu') }}</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-in menu (tablet / mobile) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="navDrawer" aria-label="Menu" hidden>
+    <div class="drawer-head">
+      <span class="drawer-brand"><img class="brand-logo" src="{{ url_for('static', filename='icons/logo-mark.png') }}" alt="" width="36" height="36"><span class="brand-word">Noor</span></span>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="বন্ধ · Close">{{ icon('close') }}</button>
+    </div>
+    <p class="drawer-greet"><span class="bn">আপনার মন আজ কেমন?</span><span class="en">How is your heart today?</span></p>
+    <ul class="drawer-list">
+      <li><a href="{{ url_for('noor.index') }}" class="drawer-link{% if ep == 'noor.index' %} active{% endif %}">{{ icon('home') }}<span class="bn">হোম</span><span class="en">Home</span></a></li>
+      {% for ep_name, ic, bn, en in main_links + more_links %}
+      <li><a href="{{ url_for(ep_name) }}" class="drawer-link{% if ep == ep_name %} active{% endif %}">{{ icon(ic) }}<span class="bn">{{ bn }}</span><span class="en">{{ en }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('noor.resources_page') }}#crisis" class="btn btn-crisis btn-block drawer-help">
+      <span class="bn">এখনই কারো সাথে কথা বলুন — ৯৯৯ / হেল্পলাইন</span>
+      <span class="en">Talk to a person now — 999 / helplines</span>
+    </a>
+  </aside>
+
+  <main id="main" class="container main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-line">
+        <strong>Noor</strong> — ফ্রি, গোপনীয়, বিচারহীন। থেরাপিস্ট বা ইমার্জেন্সি সার্ভিসের বিকল্প নয়।<br>
+        Free, anonymous, non-judgmental. Not a replacement for a therapist or emergency services.
+      </p>
+      <p class="footer-sub">
+        আপনার সব কথা আপনার ব্রাউজারেই থাকে — আমরা সংরক্ষণ করি না।
+        · Your words stay in your browser — we do not store them.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom menu bar -->
+  <nav class="tabbar" aria-label="Quick menu">
+    {% for ep_name, ic, bn, en in main_links[:4] %}
+    <a href="{{ url_for(ep_name) }}" class="tab{% if ep == ep_name %} active{% endif %}">{{ icon(ic) }}<span class="bn">{{ bn }}</span><span class="en">{{ en }}</span></a>
+    {% endfor %}
+    <button type="button" class="tab" id="tabMore" aria-controls="navDrawer">{{ icon('menu') }}<span class="bn">মেনু</span><span class="en">Menu</span></button>
+  </nav>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+Script detection: 126/126 correct
+
+'test' = dev set (settings were tuned on it, so optimistic).
+'final_test' = frozen before tuning: the honest number.
+
+Lexical (always on) [test]: 55/63 correct (87.3%)
+   by script: bn 18/21 | banglish 20/21 | en 17/21
+   expected panic            got anxiety          (0.69)  হঠাৎ করে বুকের ভেতর কেমন যেন করছে, খুব ভয় লাগছে
+   expected panic            got breathing_request (0.64)  I can't catch my breath, I'm freaking out
+   expected study_stress     got anxiety          (0.67)  সামনের সপ্তাহে ফাইনাল, ভয়ে কিছু মাথায় ঢুকছে না
+   expected self_worth       got anger            (0.30)  I always mess everything up
+   expected burnout          got sadness          (0.59)  I'm running on empty
+   expected positive         got bullying         (0.53)  আজ বন্ধুদের সাথে অনেক মজা করেছি
+   expected positive         got future_career    (0.76)  chakri ta peye gesi!
+   expected about_noor       got family           (0.70)  Can my parents see what I write here?
+
+Lexical (always on) [final_test]: 56/63 correct (88.9%)
+   by script: bn 18/21 | banglish 18/21 | en 20/21
+   expected anxiety          got future_career    (0.57)  কাল ইন্টারভিউ, ভেবে ভেবে পেট গুলিয়ে আসছে
+   expected anxiety          got positive         (0.38)  I keep feeling like something terrible is about to happen
+   expected loneliness       got bullying         (0.35)  রুমমেটরা নিজেদের মধ্যেই থাকে, আমাকে কেউ ডাকে না
+   expected loneliness       got vent             (0.46)  weekend e karo sathe kotha hoy na
+   expected relationship     got loneliness       (0.34)  ও এখন অন্য কারো সাথে, মানতে পারছি না
+   expected burnout          got loneliness       (0.32)  kono kaj e mon nai, sob vari lage
+   expected future_career    got anxiety          (0.86)  job market e kichu hocche na, voy lagche
+
+LaBSE ready in 10.1s
+
+LaBSE (when SEMANTIC_SAFETY=1) [test]: 58/63 correct (92.1%)
+   by script: bn 18/21 | banglish 21/21 | en 19/21
+   expected greeting         got about_noor       (0.56)  এই যে, আছো?
+   expected panic            got anxiety          (0.65)  হঠাৎ করে বুকের ভেতর কেমন যেন করছে, খুব ভয় লাগছে
+   expected study_stress     got anxiety          (0.71)  সামনের সপ্তাহে ফাইনাল, ভয়ে কিছু মাথায় ঢুকছে না
+   expected self_worth       got anxiety          (0.52)  I always mess everything up
+   expected about_noor       got family           (0.61)  Can my parents see what I write here?
+
+LaBSE (when SEMANTIC_SAFETY=1) [final_test]: 55/63 correct (87.3%)
+   by script: bn 17/21 | banglish 17/21 | en 21/21
+   expected anxiety          got future_career    (0.41)  কাল ইন্টারভিউ, ভেবে ভেবে পেট গুলিয়ে আসছে
+   expected loneliness       got overthinking     (0.32)  weekend e karo sathe kotha hoy na
+   expected sadness          got anxiety          (0.46)  সবকিছু অর্থহীন লাগছে, মন ভালো হচ্ছে না
+   expected relationship     got loneliness       (0.38)  ও এখন অন্য কারো সাথে, মানতে পারছি না
+   expected self_worth       got future_career    (0.37)  ami nijeke ekdom pochondo kori na
+   expected burnout          got study_stress     (0.28)  kono kaj e mon nai, sob vari lage
+   expected future_career    got anxiety          (0.65)  job market e kichu hocche na, voy lagche
+   expected about_noor       got vent             (0.57)  তুমি কি আমার কথা কাউকে বলে দেবে?

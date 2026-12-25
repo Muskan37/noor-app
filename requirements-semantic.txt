@@ -1,0 +1,7 @@
+# Optional: LaBSE semantic safety layer (SEMANTIC_SAFETY=1).
+# Install on top of requirements.txt. CPU-only torch keeps the image smaller.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+sentence-transformers>=3.0
+numpy>=1.26

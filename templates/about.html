@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Noor · পরিচিতি · About{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <img class="about-logo" src="{{ url_for('static', filename='icons/logo-full.jpg') }}"
+       alt="Noor · নূর logo" width="200" height="200">
+  <h1><span class="bn">নূর সম্পর্কে</span><span class="en">About Noor</span></h1>
+  <p class="muted">
+    <span class="bn">যেখানে সায়েন্স আর সহানুভূতি মেলে — আর প্রতিটি ধর্ম নিজের জায়গা পায়।</span>
+    <span class="en">Where science meets compassion, and every faith finds a place.</span>
+  </p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">নূর কী?</h2><h2 class="en">What is Noor?</h2>
+  <p class="bn">নূর একটি ফ্রি, গোপনীয়, ওয়েব-ভিত্তিক AI সঙ্গী। এটি থেরাপিস্ট বা ইমার্জেন্সি সার্ভিসের বিকল্প নয় — কিন্তু যখন কেউ পেশাদারের কাছে যেতে পারে না বা চায় না, তখন একটি ব্যক্তিগত, বিচারহীন প্রথম পদক্ষেপ।</p>
+  <p class="en">Noor is a free, anonymous, web-based AI companion. It is not a replacement for a therapist or emergency services — but when someone cannot or will not yet go to a professional, it offers a private, non-judgmental first step.</p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">তিনটি স্তম্ভ</h2><h2 class="en">Three pillars</h2>
+  <p class="bn"><strong>সায়েন্স:</strong> CBT-অনুপ্রাণিত কৌশল, শ্বাস, মুড ট্র্যাকিং। <strong>সহানুভূতি:</strong> বৈধতা দেওয়া, সাধারণ ভাষা, রোগ নির্ণয়হীন। <strong>আধ্যাত্মিকতা:</strong> ঐচ্ছিক, ব্যবহারকারীর পছন্দ, কেবল যাচাইকৃত উদ্ধৃতি থেকে।</p>
+  <p class="en"><strong>Science:</strong> CBT-inspired tools, breathing, mood tracking. <strong>Compassion:</strong> validating, plain language, non-diagnostic. <strong>Spirituality:</strong> optional, user-chosen, retrieved only from verified content.</p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">কীভাবে কাজ করে</h2><h2 class="en">How the AI separates science from faith</h2>
+  <p class="bn">প্রতিটি উত্তর স্তরে স্তরে তৈরি: প্রথমে সবসময় একটি সায়েন্স+সহানুভূতি মূল অংশ, নিরাপত্তা সীমার ভেতরে। তারপর শুধু আপনি চাইলে একটি আধ্যাত্মিক স্তর — সেটি আপনার ধর্মের যাচাইকৃত সংগ্রহ থেকে হুবহু নেওয়া, মডেলের স্মৃতি থেকে নয়। উপযুক্ত কিছু না থাকলে নূর সেটা বলে দেয়, আর একটি ধর্মনিরপেক্ষ বিকল্প দেয়।</p>
+  <p class="en">Each reply is built in layers: first, a science + compassion core is always generated, inside safety constraints. Then a spiritual layer is added only if you opted in — retrieved word for word from your faith's verified collection, never generated from model memory. If nothing fitting exists, Noor says so and offers a secular alternative.</p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">অটুট নিয়ম</h2><h2 class="en">Non-negotiable rules</h2>
+  <ul class="promise-list">
+    <li><span class="bn">নাম, ভাষা বা জায়গা থেকে ধর্ম অনুমান করি না।</span><span class="en">Never infer religion from name, language, or location.</span></li>
+    <li><span class="bn">ধর্ম ঐচ্ছিক, যেকোনো সময় বদলানো যায়।</span><span class="en">Faith is optional, switchable any time.</span></li>
+    <li><span class="bn">কষ্টকে দুর্বল ঈমানের লক্ষণ বলি না।</span><span class="en">Never imply distress reflects weak faith.</span></li>
+    <li><span class="bn">এক উত্তরে দুই ধর্ম মেশাই না।</span><span class="en">Never mix two traditions in one reply.</span></li>
+    <li><span class="bn">ধর্মগ্রন্থ বানাই না — হুবহু উদ্ধৃত করি বা প্রত্যাখ্যান করি।</span><span class="en">Never generate scripture — quote exactly or decline.</span></li>
+    <li><span class="bn">সংকটে AI কখনো চলে যায় না — মানুষের সাহায্য দেখায়।</span><span class="en">In crisis the AI never leaves — it surfaces human help.</span></li>
+  </ul>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">কনটেন্ট যাচাই প্রক্রিয়া</h2><h2 class="en">Content review process</h2>
+  <p class="bn">প্রতিটি ধর্মের জন্য কমপক্ষে দুজন যাচাইকারী: একজন আলেম/পণ্ডিত/ধর্মযাজক এবং একজন মানসিক-স্বাস্থ্য-সচেতন যাচাইকারী। কোনো কিছুই চূড়ান্ত সাইন-অফ ছাড়া লাইভ হয় না। একজন মনোবিজ্ঞানী সব কনটেন্ট ক্লিনিক্যাল নিরাপত্তার জন্য যাচাই করেন। প্রতিটি লাইব্রেরি ত্রৈমাসিক পুনরায় যাচাই হয়।</p>
+  <p class="en">Each faith has at least two qualified reviewers: a scholar or clergy member plus a mental-health-literate reviewer. Nothing goes live without sign-off. A psychologist reviews all content for clinical safety. Every library is re-reviewed quarterly.</p>
+  <p class="warn small">
+    <span class="bn">⚠️ এই বিল্ডে যে ধর্মগ্রন্থ উদ্ধৃতি আছে, সেগুলো <strong>নমুনা</strong> — "Pending Scholar Review" হিসেবে চিহ্নিত। বাস্তব ব্যবহারকারীর জন্য লঞ্চের আগে যোগ্য পণ্ডিতদের দিয়ে যাচাই করানো বাধ্যতামূলক।</span>
+    <span class="en">⚠️ The scripture passages in this build are <strong>samples</strong> — marked "Pending Scholar Review". Real-user launch requires sign-off by qualified scholars.</span>
+  </p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">গোপনীয়তা</h2><h2 class="en">Privacy</h2>
+  <p class="bn">আপনার সব কথা ও মুড আপনার ব্রাউজারে (localStorage) থাকে। আমরা সার্ভারে সংরক্ষণ করি না। কোনো অ্যাকাউন্ট নেই, কোনো ইমেইল নেই, কোনো ফোন নেই। প্রতিটি রিকোয়েস্টে শুধু এই টার্নের কথা সার্ভারে যায় — সেটাও কোনো আইডি ছাড়া।</p>
+  <p class="en">All your chats and mood stay in your browser (localStorage). We do not store anything on the server. No account, no email, no phone. Each request sends only this turn's text — with no identifier.</p>
+</section>
+{% endblock %}

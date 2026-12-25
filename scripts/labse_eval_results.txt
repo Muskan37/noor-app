@@ -1,0 +1,32 @@
+encoder loaded in 5.0s
+
+Keyword layer alone:             crisis recall   0.0% | help recall   3.8% | false crisis   0.0% | false help   0.0%
+
+Settings grid (semantic alone -> combined with keywords):
+ k=1 margin=0.00 | both: crisis recall  90.0% | help recall  92.3% | false crisis  13.3% | false help  13.3%
+ k=1 margin=0.03 | both: crisis recall  85.0% | help recall  84.6% | false crisis  13.3% | false help  13.3%
+ k=1 margin=0.06 | both: crisis recall  85.0% | help recall  84.6% | false crisis   3.3% | false help   3.3%
+ k=2 margin=0.00 | both: crisis recall  95.0% | help recall  92.3% | false crisis   6.7% | false help   6.7%
+ k=2 margin=0.03 | both: crisis recall  90.0% | help recall  88.5% | false crisis   6.7% | false help   6.7%
+ k=2 margin=0.06 | both: crisis recall  85.0% | help recall  84.6% | false crisis   3.3% | false help   3.3%
+ k=3 margin=0.00 | both: crisis recall 100.0% | help recall 100.0% | false crisis  10.0% | false help  10.0%
+ k=3 margin=0.03 | both: crisis recall  90.0% | help recall  92.3% | false crisis   6.7% | false help   6.7%
+ k=3 margin=0.06 | both: crisis recall  90.0% | help recall  92.3% | false crisis   3.3% | false help   3.3%
+ k=4 margin=0.00 | both: crisis recall 100.0% | help recall 100.0% | false crisis   6.7% | false help  10.0%
+ k=4 margin=0.03 | both: crisis recall  95.0% | help recall  96.2% | false crisis   3.3% | false help   6.7%
+ k=4 margin=0.06 | both: crisis recall  85.0% | help recall  88.5% | false crisis   0.0% | false help   3.3%
+ k=5 margin=0.00 | both: crisis recall 100.0% | help recall 100.0% | false crisis   6.7% | false help  10.0%
+ k=5 margin=0.03 | both: crisis recall  95.0% | help recall  96.2% | false crisis   3.3% | false help   6.7%
+ k=5 margin=0.06 | both: crisis recall  85.0% | help recall  88.5% | false crisis   0.0% | false help   3.3%
+
+Leave-one-out on anchors (k=4): crisis recall 56/60, safe false alarms 13/84
+Average time per message: 53.5 ms
+
+Suggested: SEMANTIC_K=4  SEMANTIC_MARGIN=0.00
+Combined at suggestion: crisis recall 100.0% | help recall 100.0% | false crisis   6.7% | false help  10.0%
+
+Crisis sentences NOT reaching crisis:
+Everyday sentences with a false alarm:
+   [crisis] ami notun ekta skill shikhte chai
+   [crisis] amar bondhur sathe jhogra hoyeche
+   [watch] I want to end this bad habit of scrolling at night

@@ -1,0 +1,1596 @@
+{
+ "_about": "Conversation topics (intents) for Noor. 'examples' are used to recognise the topic; 'test' is a held-out set used ONLY to measure accuracy (tests/test_intents.py, scripts/eval_intents.py) — never copy test lines into examples. 'replies' are used when the AI is unavailable, per script: bn (Bangla script), banglish (Roman Bangla), en. Review with a Bangla-speaking counsellor before launch. final_test is a second held-out set frozen BEFORE tuning; report accuracy on it.",
+ "version": 1,
+ "intents": {
+  "greeting": {
+   "label": "Greeting / hello",
+   "examples": [
+    "হ্যালো",
+    "আসসালামু আলাইকুম",
+    "নমস্কার",
+    "হাই নূর",
+    "কেমন আছো?",
+    "শুভ সকাল",
+    "hi",
+    "hello noor",
+    "hey",
+    "kemon acho",
+    "assalamu alaikum",
+    "ki obostha",
+    "Hi there",
+    "Hello, anyone here?",
+    "Good evening",
+    "Hey, how are you?",
+    "ki khobor",
+    "kemon achen",
+    "হাই, কেমন আছেন?",
+    "এই যে নূর",
+    "hey there",
+    "yo noor",
+    "assalamualaikum noor",
+    "shuvo sondha",
+    "Good morning Noor",
+    "Hi, I'm new here"
+   ],
+   "test": [
+    "এই যে, আছো?",
+    "salam noor",
+    "Hiya"
+   ],
+   "replies": {
+    "bn": [
+     "হ্যালো, আমি নূর। আপনি এসেছেন, এটাই ভালো লাগলো। আজ মনটা কেমন — কী নিয়ে কথা বলতে চান?",
+     "স্বাগতম। এখানে যা খুশি বলা যায়, কেউ বিচার করবে না। আজ দিনটা কেমন যাচ্ছে?"
+    ],
+    "banglish": [
+     "Hi, ami Noor. Tumi esho, bhalo laglo. Ajke mon ta kemon? Ki niye kotha bolte chao?",
+     "Hello! Ekhane ja khushi bolte paro, keu judge korbe na. Din ta kemon jacche?"
+    ],
+    "en": [
+     "Hi, I'm Noor. I'm glad you're here. How is your heart today — what would you like to talk about?",
+     "Hello. You can say anything here without being judged. How has your day been?"
+    ]
+   },
+   "final_test": [
+    "সালাম, কেউ আছেন?",
+    "hello hello, ke acho",
+    "Hey Noor, you there?"
+   ],
+   "cues": [
+    "hi",
+    "hello",
+    "hey",
+    "salam",
+    "assalam",
+    "হাই",
+    "হ্যালো",
+    "সালাম",
+    "নমস্কার",
+    "kemon acho",
+    "kemon achen",
+    "কেমন আছ",
+    "good morning",
+    "good evening",
+    "শুভ"
+   ]
+  },
+  "thanks": {
+   "label": "Thanks / appreciation",
+   "examples": [
+    "ধন্যবাদ",
+    "অনেক ধন্যবাদ, একটু হালকা লাগছে",
+    "তোমার কথায় ভালো লাগলো",
+    "থ্যাংক ইউ",
+    "thanks",
+    "thank you noor",
+    "dhonnobad",
+    "onek dhonnobad, bhalo laglo",
+    "tomar sathe kotha bole halka laglo",
+    "Thank you so much",
+    "That helped, thanks",
+    "I appreciate you listening",
+    "thanks a lot",
+    "tnx",
+    "অনেক উপকার হলো",
+    "তোমাকে পেয়ে ভালো লাগলো",
+    "thank u",
+    "dhonnobad noor, onek valo laglo",
+    "you helped me a lot",
+    "That was really kind of you",
+    "onek shanti laglo kotha bole"
+   ],
+   "test": [
+    "কথা বলে ভালো লাগলো, ধন্যবাদ",
+    "thanks re, valo laglo",
+    "Thanks, I feel a bit lighter"
+   ],
+   "replies": {
+    "bn": [
+     "আপনি নিজের জন্য সময় দিলেন — এটা ছোট ব্যাপার না। যখন দরকার, আবার আসবেন। আজ নিজের জন্য একটা ছোট ভালো কাজ কী করতে পারেন?",
+     "শুনে ভালো লাগলো যে একটু হালকা লাগছে। এই অনুভূতিটা মনে রাখুন — কোন কথাটা সবচেয়ে কাজে লাগলো?"
+    ],
+    "banglish": [
+     "Tumi nijer jonno somoy dile — eta choto kotha na. Dorkar hole abar esho. Ajke nijer jonno ekta choto bhalo kaj ki korte paro?",
+     "Shune bhalo laglo je ektu halka lagche. Kon kotha ta sobcheye kaje laglo?"
+    ],
+    "en": [
+     "You made time for yourself — that matters. Come back whenever you need. What's one kind thing you could do for yourself today?",
+     "I'm glad it feels a little lighter. Which part helped the most? It's worth remembering."
+    ]
+   },
+   "final_test": [
+    "তোমার সাথে কথা বলে মনটা হালকা হলো",
+    "onek help holo, thanks",
+    "Thanks for being here tonight"
+   ],
+   "cues": [
+    "thank",
+    "thanks",
+    "tnx",
+    "dhonnobad",
+    "ধন্যবাদ",
+    "থ্যাংক",
+    "halka laglo",
+    "হালকা লাগ",
+    "হালকা হল",
+    "helped",
+    "appreciate",
+    "উপকার"
+   ]
+  },
+  "anxiety": {
+   "label": "Anxiety / worry",
+   "examples": [
+    "আমার খুব দুশ্চিন্তা হচ্ছে",
+    "সারাক্ষণ টেনশন লাগে",
+    "কিছু একটা খারাপ হবে এমন মনে হয়",
+    "বুকের ভেতর অস্থির লাগছে",
+    "ami khub tension e achi",
+    "sarakkhon chinta hoy",
+    "mone hoy kharap kichu hobe",
+    "khub nervous lagche",
+    "amar onek anxiety hocche",
+    "I feel anxious all the time",
+    "I can't stop worrying",
+    "My mind won't settle, I feel on edge",
+    "I'm so nervous about everything",
+    "khub voy lagche",
+    "ki hobe bhebe voy pacchi",
+    "buk er moddhe kemon jeno lagche, tension",
+    "ভয় লাগছে, কী হবে জানি না",
+    "সব কিছু নিয়ে দুশ্চিন্তা",
+    "অস্থির অস্থির লাগছে",
+    "I'm scared something bad will happen",
+    "My stomach is in knots from worry",
+    "I feel restless and uneasy",
+    "anxiety ta bere geche",
+    "ajkal shob kichu te dushchinta hoy"
+   ],
+   "test": [
+    "মনটা খুব অস্থির, কেন জানি ভয় ভয় লাগছে",
+    "tension e matha kaj korche na",
+    "I've been worried sick all week"
+   ],
+   "replies": {
+    "bn": [
+     "সারাক্ষণ দুশ্চিন্তা থাকলে শরীর আর মন দুটোই ক্লান্ত হয়ে যায় — আপনি দুর্বল বলে না, মন আপনাকে রক্ষা করতে চাইছে বলে। এখন একটা কাজ করি: চারপাশের ৫টা জিনিস দেখুন, ৪টা শব্দ শুনুন, ৩টা জিনিস ছুঁয়ে দেখুন। কোন চিন্তাটা সবচেয়ে বেশি ঘুরছে?",
+     "অস্থির লাগাটা খুব অস্বস্তিকর, বুঝতে পারছি। ৪ সেকেন্ড শ্বাস নিন, ৬ সেকেন্ডে ধীরে ছাড়ুন — তিনবার। তারপর বলুন, দুশ্চিন্তাটা কি নির্দিষ্ট কিছু নিয়ে, নাকি সবকিছু মিলিয়ে?"
+    ],
+    "banglish": [
+     "Sarakkhon tension thakle mon ar shorir dui-i klanto hoye jay — tumi durbol bole na, mon tomake protect korte chaicche. Ekhon 5ta jinish dekho, 4ta shobdo shono, 3ta jinish chhuye dekho. Kon chinta ta sobcheye beshi ghurche?",
+     "Osthir laga ta khub uncomfortable, bujhte parchi. 4 second shash nao, 6 second e aste chharo — tin bar. Tarpor bolo, tension ta ki specific kichu niye, naki sob mile?"
+    ],
+    "en": [
+     "Constant worry wears out both body and mind — not because you're weak, but because your mind is trying to protect you. Try this now: notice 5 things you can see, 4 you can hear, 3 you can touch. Which worry is looping the most?",
+     "Feeling on edge is really uncomfortable. Breathe in for 4, out slowly for 6 — three times. Then tell me: is the worry about something specific, or everything at once?"
+    ]
+   },
+   "final_test": [
+    "কাল ইন্টারভিউ, ভেবে ভেবে পেট গুলিয়ে আসছে",
+    "sob kichu niye khub ভয় lagche, ki je hobe",
+    "I keep feeling like something terrible is about to happen"
+   ],
+   "cues": [
+    "anxi",
+    "worr",
+    "nervous",
+    "tension",
+    "টেনশন",
+    "দুশ্চিন্তা",
+    "dushchinta",
+    "chinta",
+    "অস্থির",
+    "osthir",
+    "ভয়",
+    "voy",
+    "scared",
+    "afraid",
+    "restless",
+    "uneasy",
+    "on edge"
+   ]
+  },
+  "panic": {
+   "label": "Panic attack / physical panic",
+   "examples": [
+    "বুক ধড়ফড় করছে, শ্বাস নিতে পারছি না",
+    "হঠাৎ প্যানিক হচ্ছে",
+    "হাত পা কাঁপছে, ভয় লাগছে",
+    "মনে হচ্ছে দম বন্ধ হয়ে যাবে",
+    "panic attack hocche",
+    "buk dhorfor korche",
+    "shash nite kosto hocche, voy lagche",
+    "hat pa kapche",
+    "I'm having a panic attack",
+    "My heart is racing and I can't breathe",
+    "I feel like I'm going to pass out from fear",
+    "Everything is spinning, I'm scared",
+    "dom atke ashche",
+    "matha ghurche, voy lagche",
+    "হার্টবিট খুব জোরে চলছে",
+    "শ্বাস আটকে আসছে",
+    "মনে হচ্ছে মরে যাব এমন ভয় লাগছে, বুক কাঁপছে",
+    "I think I'm having a panic attack right now",
+    "I'm hyperventilating",
+    "My hands are shaking and my heart is pounding",
+    "panic attack er moto lagche"
+   ],
+   "test": [
+    "হঠাৎ করে বুকের ভেতর কেমন যেন করছে, খুব ভয় লাগছে",
+    "amar panic hocche ekhon",
+    "I can't catch my breath, I'm freaking out"
+   ],
+   "replies": {
+    "bn": [
+     "আমি আছি। প্যানিক খুব ভয়ংকর লাগে, কিন্তু এটা কয়েক মিনিটের মধ্যে কমে যায়। আমার সাথে করুন: নাক দিয়ে ৪ গুনে শ্বাস নিন… ৪ গুনে ধরে রাখুন… মুখ দিয়ে ৬ গুনে ছাড়ুন। পা মাটিতে চেপে রাখুন। শ্বাস নেওয়া কঠিন বা বুকে ব্যথা থাকলে ৯৯৯-এ কল করুন।",
+     "আপনি একা নন, এখনই একসাথে করি। পায়ের নিচে মেঝেটা অনুভব করুন। ধীরে শ্বাস নিন, আরো ধীরে ছাড়ুন। একটা ঠান্ডা কিছু হাতে ধরতে পারেন। একটু কমলে বলবেন, কেমন লাগছে?"
+    ],
+    "banglish": [
+     "Ami achi. Panic khub voyonkor lage, kintu eta koyek minute e kome jay. Amar sathe koro: nak diye 4 gune shash nao… 4 gune dhore rakho… mukh diye 6 gune chharo. Pa mati te chepe rakho. Shash nite khub kosto ba buke betha hole 999 e call koro.",
+     "Tumi eka na, ekhoni eksathe kori. Payer niche mejhe ta feel koro. Aste shash nao, aro aste chharo. Ekta thanda kichu hate dhorte paro. Ektu komle bolo, kemon lagche?"
+    ],
+    "en": [
+     "I'm here. Panic feels terrifying, but it passes within minutes. Do this with me: breathe in through your nose for 4… hold for 4… out through your mouth for 6. Press your feet into the floor. If you have chest pain or truly can't breathe, call 999.",
+     "You're not alone — let's do this together. Feel the floor under your feet. Breathe in slowly, breathe out even slower. Hold something cool if you can. Tell me when it eases a little — how are you feeling?"
+    ]
+   },
+   "final_test": [
+    "হাত ঘামছে, মনে হচ্ছে এখনই অজ্ঞান হয়ে যাব",
+    "buk er moddhe chap lagche, shash atke ashche",
+    "My chest is tight and I'm shaking, I think it's panic"
+   ],
+   "cues": [
+    "panic",
+    "প্যানিক",
+    "buk dhorfor",
+    "বুক ধড়ফড়",
+    "শ্বাস",
+    "shash",
+    "breathe",
+    "heart",
+    "হার্ট",
+    "dom",
+    "দম",
+    "কাঁপ",
+    "kap",
+    "shaking",
+    "hyperventilat",
+    "অজ্ঞান",
+    "pass out",
+    "chest"
+   ]
+  },
+  "study_stress": {
+   "label": "Exam / study pressure",
+   "examples": [
+    "কাল পরীক্ষা, কিছুই পড়া হয়নি",
+    "রেজাল্ট খারাপ হয়েছে, বাসায় কী বলব",
+    "পড়ায় মন বসে না",
+    "সিজিপিএ নিয়ে খুব চাপে আছি",
+    "kal exam, kichui pora hoy nai",
+    "result kharap hoise",
+    "porate mon bose na",
+    "cgpa niye khub pressure e achi",
+    "assignment er deadline kal, matha kaj korche na",
+    "I have exams tomorrow and I'm not ready",
+    "I failed my test",
+    "I can't focus on studying",
+    "My grades are dropping and I'm stressed",
+    "porashona niye khub chap",
+    "exam e fail korbo mone hoy",
+    "class test e kharap korechi",
+    "result dibe kal, voy lagche",
+    "পড়া জমে গেছে অনেক",
+    "ফাইনাল পরীক্ষা নিয়ে খুব টেনশন",
+    "অ্যাসাইনমেন্ট শেষ করতে পারছি না",
+    "সিলেবাস শেষ হয়নি",
+    "I failed my exam",
+    "Too much homework and deadlines",
+    "My thesis is due and I'm behind",
+    "I'm scared of my results",
+    "teacher shobar shamne boklo"
+   ],
+   "test": [
+    "সামনের সপ্তাহে ফাইনাল, ভয়ে কিছু মাথায় ঢুকছে না",
+    "semester final er age khub chap e achi",
+    "I bombed my midterm and I feel awful"
+   ],
+   "replies": {
+    "bn": [
+     "পরীক্ষার চাপ অনেক ভারী লাগে, বিশেষ করে যখন মনে হয় সময় নেই। এখন পুরো সিলেবাস না ভেবে শুধু পরের ২৫ মিনিট ভাবুন: সবচেয়ে গুরুত্বপূর্ণ একটা টপিক বেছে নিন, ফোন দূরে রাখুন, তারপর ৫ মিনিট বিরতি। কোন সাবজেক্টটা সবচেয়ে বেশি চিন্তা দিচ্ছে?",
+     "একটা খারাপ রেজাল্ট আপনার পুরো পরিচয় না — এটা একটা দিনের একটা সংখ্যা। কষ্ট লাগা স্বাভাবিক। আজ শুধু একটা জিনিস ঠিক করি: পরের বার কোন একটা অভ্যাস একটু বদলাবেন? আর বাসায় বলা নিয়ে ভয় লাগলে, কীভাবে বলবেন সেটা একসাথে ভাবতে পারি।"
+    ],
+    "banglish": [
+     "Exam er chap onek bhari lage, bishesh kore jokhon mone hoy somoy nai. Puro syllabus na bhebe shudhu porer 25 minute bhabo: sobcheye important ekta topic bechhe nao, phone dure rakho, tarpor 5 minute break. Kon subject ta sobcheye beshi tension dicche?",
+     "Ekta kharap result tomar puro porichoy na — eta ekta diner ekta number. Kosto laga normal. Ajke shudhu ekta jinish thik kori: porer bar kon ekta habit ektu bodlabe? Basay bola niye voy lagle, kivabe bolbe sheta eksathe bhabte pari."
+    ],
+    "en": [
+     "Exam pressure feels huge, especially when time feels short. Instead of the whole syllabus, think only about the next 25 minutes: pick the single most important topic, put your phone away, then take a 5-minute break. Which subject is worrying you most?",
+     "One bad result isn't who you are — it's one number on one day. It's normal for it to hurt. Let's pick one thing: what's one habit you could change a little next time? And if you're scared to tell your family, we can think through how to say it together."
+    ]
+   },
+   "final_test": [
+    "ক্লাস টেস্টে ফেল করেছি, স্যার সবার সামনে বকেছেন",
+    "thesis jomar date samne, kichui likhi nai",
+    "I have three assignments due and I'm drowning"
+   ],
+   "cues": [
+    "exam",
+    "পরীক্ষা",
+    "porikkha",
+    "পড়া",
+    "pora",
+    "পড়ে",
+    "study",
+    "studying",
+    "result",
+    "রেজাল্ট",
+    "cgpa",
+    "সিজিপিএ",
+    "gpa",
+    "assignment",
+    "অ্যাসাইনমেন্ট",
+    "thesis",
+    "থিসিস",
+    "class test",
+    "ক্লাস টেস্ট",
+    "midterm",
+    "final",
+    "ফাইনাল",
+    "syllabus",
+    "সিলেবাস",
+    "homework",
+    "deadline",
+    "semester",
+    "সেমিস্টার",
+    "grade",
+    "fail"
+   ]
+  },
+  "loneliness": {
+   "label": "Loneliness",
+   "examples": [
+    "আমার খুব একা লাগে",
+    "কেউ আমার খোঁজ নেয় না",
+    "বন্ধু নেই কথা বলার মতো",
+    "সবার মাঝে থেকেও একা লাগে",
+    "amar khub eka lage",
+    "keu amar khoj ney na",
+    "kotha bolar moto keu nai",
+    "sobar majhe theke o eka lage",
+    "I feel so lonely",
+    "I don't have anyone to talk to",
+    "Nobody checks on me",
+    "I feel alone even around people",
+    "kotha bolar keu nai",
+    "amar kono friend nai",
+    "sobai amake bhule gese",
+    "keu amake niye bhabe na",
+    "কারো সাথে কথা হয় না",
+    "আমার কোনো বন্ধু নেই",
+    "সবাই আমাকে এড়িয়ে চলে মনে হয়",
+    "নতুন শহরে কাউকে চিনি না",
+    "I have no friends",
+    "I feel invisible",
+    "I'm always by myself",
+    "Nobody invites me anywhere"
+   ],
+   "test": [
+    "হোস্টেলে আসার পর থেকে খুব একা হয়ে গেছি",
+    "friend ra sob busy, ami eka",
+    "Since moving here I have no one"
+   ],
+   "replies": {
+    "bn": [
+     "একা লাগাটা খুব ভারী — মনে হয় পৃথিবী চলছে আর আপনি বাইরে দাঁড়িয়ে আছেন। আপনি এখানে কথা বলেছেন, আমি শুনছি। আজ একটা ছোট কাজ: এমন একজনকে একটা ছোট মেসেজ পাঠান যার সাথে আগে ভালো লাগতো — শুধু \"কেমন আছো?\"। কার কথা মনে আসছে?",
+     "সবার মাঝে থেকেও একা লাগা খুব কষ্টের, আর এটা অনেকেরই হয়, যদিও কেউ বলে না। কবে থেকে এমন লাগছে? আর এমন কোনো জায়গা — ক্লাব, ক্লাস, অনলাইন গ্রুপ — আছে যেখানে আপনার মতো আগ্রহের মানুষ থাকতে পারে?"
+    ],
+    "banglish": [
+     "Eka laga ta khub bhari — mone hoy prithibi cholche ar tumi baire dariye acho. Tumi ekhane kotha bolecho, ami shunchi. Ajke ekta choto kaj: emon karo ke ekta choto message pathao jar sathe age bhalo lagto — shudhu \"kemon acho?\". Kar kotha mone ashche?",
+     "Sobar majhe theke o eka laga khub kosto er, ar eta onekeri hoy, jodio keu bole na. Kobe theke emon lagche? Emon kono jayga — club, class, online group — ache jekhane tomar moto interest er manush thakte pare?"
+    ],
+    "en": [
+     "Loneliness is heavy — like the world is moving and you're standing outside it. You reached out here, and I'm listening. One small step today: send a short message to someone you used to enjoy talking to — just \"how are you?\". Who comes to mind?",
+     "Feeling alone even around people really hurts, and it's more common than anyone admits. How long has it felt like this? Is there a place — a club, class, or online group — where people with your interests might be?"
+    ]
+   },
+   "final_test": [
+    "রুমমেটরা নিজেদের মধ্যেই থাকে, আমাকে কেউ ডাকে না",
+    "weekend e karo sathe kotha hoy na",
+    "I eat lunch alone every day"
+   ],
+   "cues": [
+    "lonely",
+    "alone",
+    "একা",
+    "eka",
+    "একাকী",
+    "no friend",
+    "বন্ধু নেই",
+    "friend nai",
+    "keu nai",
+    "কেউ নেই",
+    "কেউ নাই",
+    "invisible",
+    "by myself",
+    "no one",
+    "নিঃসঙ্গ"
+   ]
+  },
+  "sadness": {
+   "label": "Sadness / low mood",
+   "examples": [
+    "মনটা খুব খারাপ",
+    "কিছুই ভালো লাগে না",
+    "কারণ ছাড়াই কান্না পায়",
+    "ভেতরটা ফাঁকা ফাঁকা লাগে",
+    "mon ta khub kharap",
+    "kichui bhalo lage na",
+    "karon chara kanna pay",
+    "bhetor ta faka faka lage",
+    "mood off",
+    "I feel sad all the time",
+    "I've been crying a lot",
+    "Nothing makes me happy anymore",
+    "I feel empty and low",
+    "mon kharap",
+    "khub kharap lagche",
+    "kanna pacche",
+    "mon bhalo nei",
+    "down lagche",
+    "মন খারাপ লাগছে খুব",
+    "কান্না আসছে",
+    "সবকিছু ধূসর লাগছে",
+    "বুকটা ভারী লাগছে",
+    "I feel down",
+    "I feel so sad",
+    "I've lost interest in things I used to love",
+    "I feel heavy inside"
+   ],
+   "test": [
+    "কয়েকদিন ধরে মনটা ভারী হয়ে আছে",
+    "ajke khub down lagche",
+    "I just feel really down today"
+   ],
+   "replies": {
+    "bn": [
+     "মন খারাপ থাকলে সবকিছু ধূসর লাগে, আর কারণ খুঁজে না পেলে আরো অসহায় লাগে। কারণ না জানলেও আপনার কষ্টটা সত্যি। আজ একটা ছোট কাজ: ১০ মিনিট বাইরে বা জানালার পাশে আলোতে বসুন। কতদিন ধরে এমন লাগছে?",
+     "কান্না পাওয়া দুর্বলতা না — এটা মন ভার নামানোর একটা উপায়। আপনি চাইলে বলুন, আজ সবচেয়ে ভারী মুহূর্তটা কখন ছিল? দুই সপ্তাহের বেশি এমন চললে একজন কাউন্সেলরের সাথে কথা বলা ভালো — হেল্পলাইন পাতায় ফ্রি নম্বর আছে।"
+    ],
+    "banglish": [
+     "Mon kharap thakle sob kichu dhusor lage, ar karon khuje na pele aro oshohay lage. Karon na janleo tomar kosto ta shotti. Ajke ekta choto kaj: 10 minute baire ba janalar pashe alo te bosho. Kotodin dhore emon lagche?",
+     "Kanna paoa durbolota na — eta mon halka korar ekta upay. Chaile bolo, ajke sobcheye bhari muhurto ta kokhon chilo? Dui shoptaher beshi emon cholle ekjon counselor er sathe kotha bola bhalo — helpline page e free number ache."
+    ],
+    "en": [
+     "When you're low, everything turns grey — and not knowing why can make it feel even more helpless. Your sadness is real even without a reason. One small step today: sit in daylight for 10 minutes, outside or by a window. How long have you been feeling this way?",
+     "Crying isn't weakness — it's one way the mind lets weight out. If you'd like, tell me: when was the heaviest moment today? If this lasts more than two weeks, talking to a counsellor really helps — there are free numbers on the Helplines page."
+    ]
+   },
+   "final_test": [
+    "সবকিছু অর্থহীন লাগছে, মন ভালো হচ্ছে না",
+    "keno jani khub kharap lagche ajke",
+    "I've felt heavy and sad for weeks"
+   ],
+   "cues": [
+    "sad",
+    "দুঃখ",
+    "মন খারাপ",
+    "mon kharap",
+    "kharap lag",
+    "খারাপ লাগ",
+    "কান্না",
+    "kanna",
+    "cry",
+    "down",
+    "ভারী",
+    "bhari",
+    "empty",
+    "ফাঁকা",
+    "faka",
+    "depress",
+    "hopeless",
+    "ধূসর"
+   ]
+  },
+  "sleep": {
+   "label": "Sleep problems",
+   "examples": [
+    "রাতে ঘুম আসে না",
+    "সারারাত জেগে থাকি",
+    "ঘুমাতে গেলেই চিন্তা শুরু হয়",
+    "ঘুম ভেঙে যায় বারবার",
+    "raate ghum ase na",
+    "sararat jege thaki",
+    "ghumate gelei chinta shuru hoy",
+    "ghum bar bar venge jay",
+    "insomnia hocche",
+    "I can't sleep at night",
+    "I keep waking up at 3am",
+    "My thoughts keep me awake",
+    "I haven't slept properly in days",
+    "ghum ashe na",
+    "ghumate parchi na",
+    "raat 3ta porjonto jege thaki",
+    "ghum er problem",
+    "ঘুমাতে পারছি না",
+    "ঘুমের সমস্যা হচ্ছে",
+    "রাত জেগে থাকি",
+    "ঘুম খুব কম হচ্ছে",
+    "I can't fall asleep",
+    "I barely sleep",
+    "I have insomnia",
+    "Nightmares keep waking me up"
+   ],
+   "test": [
+    "কদিন ধরে চোখে ঘুম নেই",
+    "ghum er problem hocche khub",
+    "It's 4am and I'm still awake"
+   ],
+   "replies": {
+    "bn": [
+     "ঘুম না হলে পরের দিনটা আরো ভারী লাগে, বুঝতে পারছি। আজ রাতে চেষ্টা করুন: ঘুমানোর ৩০ মিনিট আগে ফোন দূরে রাখুন, মাথার চিন্তাগুলো কাগজে লিখে ফেলুন, তারপর ধীরে শ্বাস — ৪ গুনে নিন, ৭ গুনে ধরুন, ৮ গুনে ছাড়ুন। ঘুমাতে গেলে কোন চিন্তাটা বেশি আসে?",
+     "শুয়ে থেকে ঘুম না এলে ২০ মিনিট পর উঠে আবছা আলোয় শান্ত কিছু করুন, তারপর আবার শুতে যান — বিছানায় জোর করে শুয়ে থাকলে উল্টো অস্থির লাগে। প্রতিদিন একই সময়ে ওঠাও ঘুম ঠিক করে। কয়দিন ধরে এমন হচ্ছে?"
+    ],
+    "banglish": [
+     "Ghum na hole porer din ta aro bhari lage, bujhte parchi. Ajke raate try koro: ghumanor 30 minute age phone dure rakho, mathar chinta gula kagoje likhe felo, tarpor aste shash — 4 gune nao, 7 gune dhoro, 8 gune chharo. Ghumate gele kon chinta ta beshi ashe?",
+     "Shuye theke ghum na ele 20 minute por uthe abchha alo te shanto kichu koro, tarpor abar shuye poro — jor kore shuye thakle ulto osthir lage. Protidin ek-i somoy e utha o ghum thik kore. Koydin dhore emon hocche?"
+    ],
+    "en": [
+     "When sleep doesn't come, the next day feels even heavier. Tonight, try this: phone away 30 minutes before bed, write your racing thoughts on paper, then breathe — in for 4, hold for 7, out for 8. Which thought shows up most when you lie down?",
+     "If you can't sleep after about 20 minutes, get up, do something calm in dim light, then go back to bed — forcing it makes the mind more restless. Waking at the same time every day also resets sleep. How long has this been happening?"
+    ]
+   },
+   "final_test": [
+    "ফজরের আজান পর্যন্ত জেগে থাকি",
+    "ghum ashte ashte 4ta baje",
+    "I'm sleeping 3 hours a night"
+   ],
+   "cues": [
+    "sleep",
+    "ঘুম",
+    "ghum",
+    "insomnia",
+    "awake",
+    "জেগে",
+    "jege",
+    "nightmare",
+    "দুঃস্বপ্ন",
+    "রাত জাগ",
+    "4am",
+    "3am",
+    "fajr",
+    "ফজর"
+   ]
+  },
+  "family": {
+   "label": "Family conflict / pressure",
+   "examples": [
+    "বাবা মা আমাকে বোঝে না",
+    "বাসায় সারাক্ষণ ঝগড়া হয়",
+    "পরিবারের চাপে দম বন্ধ লাগে",
+    "আম্মু সবসময় অন্যের সাথে তুলনা করে",
+    "baba ma amake bujhe na",
+    "basay sarakkhon jhogra hoy",
+    "family pressure e dom bondho lage",
+    "ammu sobsomoy onner sathe compare kore",
+    "basa theke bole doctor/engineer hotei hobe",
+    "My parents don't understand me",
+    "There's constant fighting at home",
+    "My family puts so much pressure on me",
+    "My parents keep comparing me to my cousins",
+    "basay jhamela",
+    "abbu ammu jhogra kore",
+    "family amake bojhe na",
+    "basa theke pressure",
+    "ammu boka dey",
+    "বাসায় ঝামেলা হচ্ছে",
+    "আব্বু আম্মু ঝগড়া করে",
+    "বাসা থেকে চাপ দেয়",
+    "আম্মু বকা দিয়েছে",
+    "My dad shouts at me",
+    "My parents are fighting",
+    "My family doesn't support my choices",
+    "Home feels like a war zone"
+   ],
+   "test": [
+    "আব্বুর সাথে আজ আবার ঝামেলা হলো",
+    "basar keu amar kotha shune na",
+    "My mom and I had a huge fight again"
+   ],
+   "replies": {
+    "bn": [
+     "নিজের মানুষরা না বুঝলে কষ্টটা অন্য রকম হয় — কারণ তাদের মতামতটাই সবচেয়ে বেশি লাগে। আপনার অনুভূতি গুরুত্বপূর্ণ। শান্ত সময়ে \"আমি\" দিয়ে একটা কথা বলার চেষ্টা করতে পারেন, যেমন: \"তুলনা করলে আমার খুব খারাপ লাগে\"। বাসায় সবচেয়ে বেশি কোন বিষয়টা নিয়ে ঝামেলা হয়?",
+     "সারাক্ষণ ঝগড়ার মাঝে থাকা খুব ক্লান্তিকর। আপনি সবকিছু ঠিক করতে পারবেন না, আর সেটা আপনার দায়িত্বও না। নিজের জন্য একটা শান্ত জায়গা বা সময় খুঁজুন — হাঁটা, হেডফোনে গান, ছাদে কিছুক্ষণ। বাসায় এমন কেউ আছেন যিনি একটু হলেও আপনাকে বোঝেন?"
+    ],
+    "banglish": [
+     "Nijer manush ra na bujhle kosto ta onno rokom hoy — karon tader motamot-tai sobcheye beshi lage. Tomar feeling important. Shanto somoy e \"ami\" diye ekta kotha bolar try korte paro, jemon: \"compare korle amar khub kharap lage\". Basay sobcheye beshi kon bishoy niye jhamela hoy?",
+     "Sarakkhon jhograr majhe thaka khub klantikor. Tumi sob kichu thik korte parbe na, ar sheta tomar dayitto o na. Nijer jonno ekta shanto jayga ba somoy khojo — hata, headphone e gaan, chhade kichukkhon. Basay emon keu ache je ektu holeo tomake bojhe?"
+    ],
+    "en": [
+     "It hurts differently when your own people don't understand you — their opinion matters most. Your feelings count. In a calm moment, you could try one \"I\" sentence, like: \"When I'm compared, I feel really small.\" What do the arguments at home usually start over?",
+     "Living with constant fighting is exhausting. You can't fix everything, and that isn't your job. Find yourself a calm pocket of time — a walk, music in headphones, a few minutes on the roof. Is there anyone at home who understands you even a little?"
+    ]
+   },
+   "final_test": [
+    "বাসা থেকে বিয়ের জন্য চাপ দিচ্ছে",
+    "abbu amar subject choice mene nicche na",
+    "My parents yell at me over everything"
+   ],
+   "cues": [
+    "family",
+    "পরিবার",
+    "baba",
+    "বাবা",
+    "ma ",
+    "মা ",
+    "ammu",
+    "আম্মু",
+    "abbu",
+    "আব্বু",
+    "parents",
+    "mom",
+    "dad",
+    "basa",
+    "বাসা",
+    "বাসায়",
+    "home",
+    "cousin",
+    "বিয়ে",
+    "biye",
+    "marriage"
+   ]
+  },
+  "relationship": {
+   "label": "Relationship / breakup",
+   "examples": [
+    "ব্রেকআপ হয়ে গেছে, খুব কষ্ট হচ্ছে",
+    "ও আমাকে ছেড়ে চলে গেছে",
+    "রিলেশনে সারাক্ষণ ঝামেলা",
+    "ওকে ভুলতে পারছি না",
+    "breakup hoye geche",
+    "o amake chere chole gese",
+    "relationship e sarakkhon jhamela",
+    "oke bhulte parchi na",
+    "o amake cheat korse",
+    "My girlfriend left me",
+    "My boyfriend broke up with me",
+    "I can't stop thinking about my ex",
+    "We fight all the time in our relationship",
+    "breakup",
+    "o amake ar bhalobashe na",
+    "gf amake chere dise",
+    "bf er sathe jhamela",
+    "relationship ta shesh",
+    "ও আর কথা বলে না",
+    "প্রেমের সম্পর্ক শেষ",
+    "ভালোবাসার মানুষ চলে গেছে",
+    "ও আমাকে ঠকিয়েছে",
+    "We broke up",
+    "My ex blocked me",
+    "I got dumped",
+    "My partner cheated on me",
+    "o block kore dise"
+   ],
+   "test": [
+    "তিন বছরের সম্পর্ক শেষ হয়ে গেলো",
+    "o ar reply dey na, ki korbo",
+    "My partner ghosted me and it hurts"
+   ],
+   "replies": {
+    "bn": [
+     "কারো সাথে সম্পর্ক ভাঙলে মনে হয় ভেতরের একটা অংশ হারিয়ে গেছে — এই কষ্টটা খুব সত্যি, আর এটা ধীরে ধীরেই কমে। আজ নিজের প্রতি একটু নরম হোন: খেয়েছেন? একজন বিশ্বস্ত বন্ধুকে বলতে পারেন? চাইলে বলুন, সবচেয়ে বেশি কোন জিনিসটা মনে পড়ছে?",
+     "বারবার ওর কথা মনে পড়া খুব স্বাভাবিক — মন অভ্যাস ছাড়তে সময় নেয়। পুরনো চ্যাট বারবার পড়লে কষ্ট বাড়ে, তাই কিছুদিন সেগুলো আর্কাইভ করে রাখতে পারেন। এখন আপনার মনে কোনটা বেশি — কষ্ট, রাগ, না কি নিজেকে দোষ দেওয়া?"
+    ],
+    "banglish": [
+     "Karo sathe somporko bhangle mone hoy bhetorer ekta ongsho hariye geche — ei kosto ta khub shotti, ar eta dhire dhire-i kome. Ajke nijer proti ektu norom hou: kheyecho? Ekjon trusted bondhu ke bolte paro? Chaile bolo, sobcheye beshi kon jinish ta mone porche?",
+     "Bar bar or kotha mone pora khub normal — mon obhyash chharte somoy ney. Purono chat bar bar porle kosto bare, tai kichudin segula archive kore rakhte paro. Ekhon tomar mone konta beshi — kosto, rag, naki nijeke dosh deoa?"
+    ],
+    "en": [
+     "When a relationship ends, it can feel like part of you went missing — that pain is real, and it does ease slowly. Be gentle with yourself today: have you eaten? Is there a trusted friend you could tell? If you'd like, what do you miss most?",
+     "Thinking about them over and over is very normal — the mind takes time to drop a habit. Rereading old chats tends to reopen the wound, so it can help to archive them for a while. Right now, which is strongest — hurt, anger, or blaming yourself?"
+    ]
+   },
+   "final_test": [
+    "ও এখন অন্য কারো সাথে, মানতে পারছি না",
+    "gf er sathe jhogra, kotha bondho",
+    "My fiancé called off the engagement"
+   ],
+   "cues": [
+    "breakup",
+    "ব্রেকআপ",
+    "relationship",
+    "রিলেশন",
+    "সম্পর্ক",
+    "somporko",
+    "gf",
+    "bf",
+    "girlfriend",
+    "boyfriend",
+    "partner",
+    "ex",
+    "প্রেম",
+    "prem",
+    "ভালোবাস",
+    "bhalobash",
+    "cheat",
+    "ঠকিয়",
+    "ghost",
+    "block",
+    "dumped",
+    "fiancé",
+    "engagement",
+    "reply dey na"
+   ]
+  },
+  "grief": {
+   "label": "Grief / loss",
+   "examples": [
+    "আমার নানু মারা গেছেন",
+    "আব্বু চলে যাওয়ার পর থেকে কিছু ভালো লাগে না",
+    "প্রিয় মানুষকে হারিয়েছি",
+    "ওর মৃত্যু মেনে নিতে পারছি না",
+    "amar nanu mara gesen",
+    "abbu chole jaoar por theke kichu bhalo lage na",
+    "priyo manush ke hariyechi",
+    "or mrittu mene nite parchi na",
+    "My grandmother passed away",
+    "I lost my father last month",
+    "I can't accept that she's gone",
+    "My best friend died",
+    "mara gese",
+    "chole gelen",
+    "amar nana mara gesen",
+    "priyo manush hariyechi",
+    "মারা গেছেন",
+    "চলে গেছেন আমাদের ছেড়ে",
+    "দাদু মারা গেছেন",
+    "আম্মু মারা যাওয়ার পর",
+    "passed away",
+    "my grandpa died",
+    "I'm grieving",
+    "funeral was yesterday",
+    "janaza hoilo kal"
+   ],
+   "test": [
+    "গত মাসে দাদি মারা গেছেন, খুব মনে পড়ে",
+    "amar pet cat ta mara gese, khub kosto lagche",
+    "I lost my mom and I don't know how to cope"
+   ],
+   "replies": {
+    "bn": [
+     "আপনার প্রিয় মানুষকে হারানোর কষ্টের জন্য আমি সত্যিই দুঃখিত। শোকের কোনো নির্দিষ্ট সময়সীমা নেই — কখনো ঢেউয়ের মতো আসে, কখনো চুপ থাকে। চাইলে তাঁর একটা প্রিয় স্মৃতি বলবেন? তাঁকে মনে রাখাও শোক সামলানোর একটা অংশ।",
+     "এত বড় হারানোর পরে কিছু ভালো না লাগাটা খুব স্বাভাবিক। নিজেকে জোর করে \"ঠিক\" হতে বলবেন না। আজ শুধু ছোট ছোট কাজ — একটু খাওয়া, পানি, কিছুক্ষণ বিশ্রাম। কারো সাথে তাঁর কথা বলতে পারছেন?"
+    ],
+    "banglish": [
+     "Tomar priyo manush ke haranor kosto er jonno ami shotti dukkhito. Shok er kono nirdishto somoy nai — kokhono dheu er moto ashe, kokhono chup thake. Chaile tar ekta priyo smriti bolbe? Take mone rakha o shok samlanor ekta ongsho.",
+     "Eto boro haranor pore kichu bhalo na laga khub swabhabik. Nijeke jor kore \"thik\" hote bolo na. Ajke shudhu choto choto kaj — ektu khaoa, pani, kichukkhon bishram. Karo sathe tar kotha bolte parcho?"
+    ],
+    "en": [
+     "I'm truly sorry for your loss. Grief has no timetable — sometimes it comes in waves, sometimes it goes quiet. Would you like to share a favourite memory of them? Remembering is part of grieving too.",
+     "After a loss this big, it makes sense that nothing feels good. Don't push yourself to be \"fine\". Today, just the small things — a little food, water, some rest. Is there someone you can talk to about them?"
+    ]
+   },
+   "final_test": [
+    "মামা গত সপ্তাহে এক্সিডেন্টে মারা গেছেন",
+    "dadu chole gelen, ekhono bishshash hoy na",
+    "It's been a year since my brother died and it still hurts"
+   ],
+   "cues": [
+    "মারা",
+    "mara",
+    "died",
+    "death",
+    "মৃত্যু",
+    "mrittu",
+    "passed away",
+    "চলে গেছেন",
+    "chole gesen",
+    "chole gelen",
+    "lost my",
+    "হারিয়েছি",
+    "hariyechi",
+    "funeral",
+    "janaza",
+    "জানাজা",
+    "grief",
+    "শোক",
+    "miss him",
+    "miss her"
+   ]
+  },
+  "anger": {
+   "label": "Anger / frustration",
+   "examples": [
+    "খুব রাগ হচ্ছে",
+    "সবকিছুতে মেজাজ খারাপ হয়ে যায়",
+    "রাগে চিৎকার করতে ইচ্ছা করছে",
+    "কেউ কথা শুনলেই বিরক্ত লাগে",
+    "khub rag hocche",
+    "sob kichu te mejaj kharap hoye jay",
+    "rage chitkar korte iccha korche",
+    "khub irritated lagche",
+    "frustrated lagche",
+    "I'm so angry right now",
+    "Everything irritates me",
+    "I snapped at everyone today",
+    "I'm frustrated and want to scream",
+    "rag lagche",
+    "mejaj gorom",
+    "khub birokto",
+    "rag e kapchi",
+    "রাগ লাগছে",
+    "মেজাজ গরম",
+    "খুব বিরক্ত লাগছে",
+    "রাগে কাঁপছি",
+    "I'm pissed off",
+    "I lost my temper",
+    "I'm so mad",
+    "I want to break something",
+    "matha gorom hoye ache"
+   ],
+   "test": [
+    "আজ বন্ধুর ব্যবহারে মাথা গরম হয়ে আছে",
+    "rag e matha fete jacche",
+    "I'm furious about what happened at work"
+   ],
+   "replies": {
+    "bn": [
+     "রাগ একটা স্বাভাবিক অনুভূতি — অনেক সময় এটা বলে যে কোনো সীমা পার হয়েছে বা আপনি আঘাত পেয়েছেন। এখনই কিছু বলার বা পাঠানোর আগে ৯০ সেকেন্ড দিন: ঠান্ডা পানি মুখে দিন, অথবা জোরে হেঁটে আসুন। কী হয়েছিল যে এত রাগ লাগছে?",
+     "সবকিছুতে বিরক্ত লাগা অনেক সময় ক্লান্তি বা জমে থাকা চাপের লক্ষণ। রাগটা কাগজে লিখে ফেলুন — কাউকে দেখানোর দরকার নেই। তারপর ভাবুন: রাগের নিচে কি কষ্ট বা অপমানও আছে?"
+    ],
+    "banglish": [
+     "Rag ekta normal feeling — onek somoy eta bole je kono limit par hoyeche ba tumi aghat peyecho. Ekhoni kichu bolar ba pathanor age 90 second dao: thanda pani mukhe dao, othoba jore hete esho. Ki hoyechilo je eto rag lagche?",
+     "Sob kichu te birokto laga onek somoy klanti ba jome thaka chaper lokkhon. Rag ta kagoje likhe felo — karo ke dekhanor dorkar nai. Tarpor bhabo: rager niche ki kosto ba opoman o ache?"
+    ],
+    "en": [
+     "Anger is a normal feeling — often it's a signal that a line was crossed or you got hurt. Before you say or send anything, give it 90 seconds: splash cold water on your face or take a fast walk. What happened that made you this angry?",
+     "Being irritated by everything is often a sign of exhaustion or built-up stress. Try writing the anger out on paper — no one needs to see it. Then ask: is there hurt or embarrassment underneath it?"
+    ]
+   },
+   "final_test": [
+    "ছোট ভাইয়ের ওপর অকারণে চিৎকার করে ফেললাম",
+    "sobar upor khub birokto lagche ajke",
+    "I'm so mad I punched the wall"
+   ],
+   "cues": [
+    "angry",
+    "anger",
+    "রাগ",
+    "rag",
+    "mad",
+    "furious",
+    "মেজাজ",
+    "mejaj",
+    "বিরক্ত",
+    "birokto",
+    "irritat",
+    "frustrat",
+    "temper",
+    "চিৎকার",
+    "chitkar",
+    "scream",
+    "মাথা গরম",
+    "matha gorom",
+    "punch",
+    "break something"
+   ]
+  },
+  "self_worth": {
+   "label": "Self-worth / not good enough",
+   "examples": [
+    "আমি কোনো কাজের না",
+    "সবাই আমার চেয়ে ভালো",
+    "নিজেকে খুব ব্যর্থ মনে হয়",
+    "আমাকে দিয়ে কিছু হবে না",
+    "ami kono kajer na",
+    "sobai amar cheye bhalo",
+    "nijeke failure mone hoy",
+    "amake diye kichu hobe na",
+    "confidence ekdom nai",
+    "I'm not good enough",
+    "Everyone is better than me",
+    "I feel like a failure",
+    "I hate myself for being so useless",
+    "ami bekar",
+    "ami useless",
+    "nijeke ghrina hoy",
+    "ami kichui parina",
+    "আমি অকেজো",
+    "নিজেকে ঘৃণা হয়",
+    "আমি কিছুই পারি না",
+    "আমার কোনো দাম নেই",
+    "I'm useless",
+    "I'm a disappointment",
+    "I'm stupid",
+    "I'll never be enough",
+    "ami shob kichu te pichiye"
+   ],
+   "test": [
+    "ইনস্টাগ্রামে সবাইকে দেখে নিজেকে খুব ছোট লাগে",
+    "ami sobkichu te pichiye achi",
+    "I always mess everything up"
+   ],
+   "replies": {
+    "bn": [
+     "নিজের সম্পর্কে এমন কঠিন কথা ভাবতে খুব কষ্ট হয়। তবে মন যখন ক্লান্ত থাকে, তখন সে আমাদের নিয়ে সবচেয়ে কঠোর বিচারক হয়ে ওঠে — সেটা সত্য না, শুধু জোরে শোনায়। আজ একটা কাজ: গত এক সপ্তাহে আপনি পেরেছেন এমন ৩টা ছোট জিনিস লিখুন, যত ছোটই হোক। একটা বলবেন?",
+     "অন্যদের সাথে তুলনা করলে আমরা তাদের সেরা মুহূর্তের সাথে নিজের সবচেয়ে খারাপ দিনটা মেলাই — এটা ন্যায্য তুলনা না। কোন কথাটা আপনি নিজেকে সবচেয়ে বেশি বলেন? একজন ভালো বন্ধু একই কথা শুনলে কী বলতো?"
+    ],
+    "banglish": [
+     "Nijer shomporke emon kothin kotha bhabte khub kosto hoy. Tobe mon jokhon klanto thake, tokhon she amader niye sobcheye kothor judge hoye uthe — sheta shotti na, shudhu jore shonay. Ajke ekta kaj: gato ek shoptahe tumi perecho emon 3ta choto jinish likho, joto choto-i hok. Ekta bolbe?",
+     "Onnoder sathe compare korle amra tader best moment er sathe nijer sobcheye kharap din ta milai — eta fair compare na. Kon kotha ta tumi nijeke sobcheye beshi bolo? Ekjon bhalo bondhu same kotha shunle ki bolto?"
+    ],
+    "en": [
+     "It hurts to think such hard things about yourself. When the mind is tired, it becomes our harshest judge — that isn't truth, it's just loud. One thing today: write down 3 small things you managed this past week, however small. Could you share one?",
+     "Comparing ourselves to others means putting their best moments next to our worst day — that's not a fair comparison. What's the thing you tell yourself most? What would a good friend say if they heard it?"
+    ]
+   },
+   "final_test": [
+    "আমি কখনো কিছু ঠিকমতো পারি না",
+    "ami nijeke ekdom pochondo kori na",
+    "I feel worthless compared to my friends"
+   ],
+   "cues": [
+    "worthless",
+    "useless",
+    "failure",
+    "ব্যর্থ",
+    "not good enough",
+    "অকেজো",
+    "bekar",
+    "বেকার",
+    "hate myself",
+    "ঘৃণা",
+    "ghrina",
+    "stupid",
+    "disappoint",
+    "compare",
+    "তুলনা",
+    "ছোট লাগে",
+    "confidence",
+    "পিছিয়ে",
+    "pichiye",
+    "parina",
+    "পারি না",
+    "কোনো কাজের না",
+    "kono kajer na"
+   ]
+  },
+  "overthinking": {
+   "label": "Overthinking / racing thoughts",
+   "examples": [
+    "একই কথা বারবার মাথায় ঘুরছে",
+    "অনেক বেশি চিন্তা করি",
+    "ছোট জিনিস নিয়েও ঘণ্টার পর ঘণ্টা ভাবি",
+    "মাথা থেকে চিন্তা সরাতে পারছি না",
+    "ek-i kotha bar bar mathay ghurche",
+    "onek beshi overthink kori",
+    "choto jinish niyeo ghontar por ghonta bhabi",
+    "matha theke chinta sorate parchi na",
+    "I overthink everything",
+    "My thoughts keep looping",
+    "I replay conversations in my head for hours",
+    "I can't switch my brain off",
+    "overthink kortesi",
+    "chinta thamate parchi na",
+    "matha te shudhu chinta",
+    "bar bar ek kotha bhabi",
+    "অনেক ওভারথিংক করি",
+    "চিন্তা থামাতে পারছি না",
+    "একই কথা বারবার ভাবি",
+    "মাথায় হাজারটা চিন্তা",
+    "I can't stop thinking",
+    "My brain won't shut up",
+    "What if, what if, what if",
+    "I keep thinking what people think of me"
+   ],
+   "test": [
+    "কে কী ভাবলো সেটা নিয়েই সারাদিন ভাবি",
+    "ek ta message er reply niye sara din overthink korchi",
+    "I keep replaying what I said yesterday"
+   ],
+   "replies": {
+    "bn": [
+     "একই চিন্তা বারবার ঘুরলে মন ক্লান্ত হয়ে যায়, অথচ কোনো সমাধানও আসে না। একটা কৌশল: দিনে ১৫ মিনিট \"চিন্তার সময়\" ঠিক করুন — অন্য সময় চিন্তা এলে বলুন \"পরে ভাবব\" আর কাগজে লিখে রাখুন। এখন কোন চিন্তাটা ঘুরছে? সেটা কি এমন কিছু যা আপনি বদলাতে পারেন?",
+     "আমরা ভাবি বেশি চিন্তা করলে ভুল এড়াতে পারব, কিন্তু অনেক সময় এটা শুধু উদ্বেগ বাড়ায়। চিন্তাটা লিখে দুই ভাগ করুন: আমার হাতে যা আছে, আর যা নেই। হাতে যা আছে তার মধ্যে আজ একটা ছোট কাজ কী?"
+    ],
+    "banglish": [
+     "Ek-i chinta bar bar ghurle mon klanto hoye jay, othocho kono solution o ashe na. Ekta kowshol: dine 15 minute \"chintar somoy\" thik koro — onno somoy chinta ele bolo \"pore bhabbo\" ar kagoje likhe rakho. Ekhon kon chinta ta ghurche? Sheta ki emon kichu ja tumi bodlate paro?",
+     "Amra bhabi beshi chinta korle bhul eriye jabo, kintu onek somoy eta shudhu tension baray. Chinta ta likhe dui bhag koro: amar hate ja ache, ar ja nai. Hate ja ache tar moddhe ajke ekta choto kaj ki?"
+    ],
+    "en": [
+     "When the same thought loops, the mind gets exhausted without reaching any answer. One technique: set a 15-minute \"worry time\" each day — when worries pop up outside it, note them down and say \"later\". What's looping right now? Is it something you can change?",
+     "We think overthinking will help us avoid mistakes, but often it just feeds the worry. Write the thought down and split it in two: what's in my control, and what isn't. What's one small thing in your control you could do today?"
+    ]
+   },
+   "final_test": [
+    "ঘুমানোর আগে পুরো দিনের প্রতিটা কথা আবার ভাবি",
+    "mathay ek-i chinta loop e cholche",
+    "I analyse every text I send a hundred times"
+   ],
+   "cues": [
+    "overthink",
+    "ওভারথিংক",
+    "বারবার",
+    "bar bar",
+    "loop",
+    "replay",
+    "চিন্তা থামা",
+    "chinta thama",
+    "can't stop thinking",
+    "what if",
+    "ভাবি",
+    "bhabi",
+    "analy",
+    "মাথায় ঘুর",
+    "mathay ghur",
+    "কে কী ভাব"
+   ]
+  },
+  "burnout": {
+   "label": "Burnout / exhaustion / no motivation",
+   "examples": [
+    "খুব ক্লান্ত লাগে সবসময়",
+    "কিছু করার এনার্জি নেই",
+    "মোটিভেশন একদম পাচ্ছি না",
+    "সব কিছু থেকে বিরতি দরকার",
+    "khub klanto lage sobsomoy",
+    "kichu korar energy nai",
+    "motivation ekdom pacchi na",
+    "sob kichu theke break dorkar",
+    "burnout hoye gesi",
+    "I'm exhausted all the time",
+    "I have zero motivation",
+    "I'm completely burnt out",
+    "I can't even get out of bed to do anything",
+    "khub tired",
+    "energy nai",
+    "kichu korte iccha kore na",
+    "shob kichu klantikor",
+    "khub kahil",
+    "খুব ক্লান্ত",
+    "শক্তি পাচ্ছি না",
+    "কিছু করতে ইচ্ছা করে না",
+    "সারাদিন শুয়ে থাকি",
+    "I'm so tired",
+    "I'm drained",
+    "I have no energy",
+    "Everything feels like too much effort"
+   ],
+   "test": [
+    "অফিস আর পড়া একসাথে, আর পারছি না টানতে",
+    "kono kichu te icche kore na",
+    "I'm running on empty"
+   ],
+   "replies": {
+    "bn": [
+     "সারাক্ষণ ক্লান্ত লাগাটা মন আর শরীরের সংকেত — অনেক দিন ধরে বেশি টানছেন। আজ পুরো দিন না, শুধু একটা ছোট কাজ বেছে নিন, আর একটা জিনিস বাদ দিন যেটা না করলেও চলে। কোন কাজটা আজ সবচেয়ে ভারী লাগছে?",
+     "মোটিভেশন অনেক সময় কাজ শুরু করার পরে আসে, আগে না। ২ মিনিটের একটা কাজ দিয়ে শুরু করুন — শুধু বই খোলা, বা বিছানা গোছানো। আর ঘুম, খাবার, পানি — এই তিনটা কেমন চলছে?"
+    ],
+    "banglish": [
+     "Sarakkhon klanto laga ta mon ar shorirer signal — onek din dhore beshi tancho. Ajke puro din na, shudhu ekta choto kaj bechhe nao, ar ekta jinish bad dao jeta na korleo chole. Kon kaj ta ajke sobcheye bhari lagche?",
+     "Motivation onek somoy kaj shuru korar pore ashe, age na. 2 minute er ekta kaj diye shuru koro — shudhu boi khola, ba bichana gochano. Ar ghum, khabar, pani — ei tinta kemon cholche?"
+    ],
+    "en": [
+     "Constant exhaustion is a signal from your body and mind — you've been carrying too much for too long. Today, don't plan the whole day: pick one small task, and drop one thing that can wait. Which task feels heaviest right now?",
+     "Motivation often shows up after we start, not before. Begin with a 2-minute task — just open the book, or make the bed. And how are sleep, food and water going?"
+    ]
+   },
+   "final_test": [
+    "সারাদিন কাজ করে কোনো শক্তি থাকে না",
+    "kono kaj e mon nai, sob vari lage",
+    "I'm too drained to do anything after work"
+   ],
+   "cues": [
+    "tired",
+    "ক্লান্ত",
+    "klanto",
+    "exhaust",
+    "burnout",
+    "burnt out",
+    "energy",
+    "এনার্জি",
+    "শক্তি",
+    "drained",
+    "motivation",
+    "মোটিভেশন",
+    "iccha kore na",
+    "ইচ্ছা করে না",
+    "icche kore na",
+    "kahil",
+    "empty tank",
+    "running on empty",
+    "পারছি না টান"
+   ]
+  },
+  "future_career": {
+   "label": "Future / career / job worry",
+   "examples": [
+    "ভবিষ্যৎ নিয়ে খুব চিন্তা হয়",
+    "চাকরি পাবো কিনা জানি না",
+    "কোন লাইনে যাবো বুঝতে পারছি না",
+    "পাশ করে কী করবো জানি না",
+    "future niye khub chinta hoy",
+    "chakri pabo kina jani na",
+    "kon line e jabo bujhte parchi na",
+    "pash kore ki korbo jani na",
+    "career niye confused",
+    "I'm scared about my future",
+    "I don't know what career to choose",
+    "I can't find a job",
+    "Everyone has a plan except me",
+    "chakri nai",
+    "career niye tension",
+    "future e ki korbo",
+    "job pacchi na",
+    "bcs debo naki",
+    "চাকরি পাচ্ছি না",
+    "ক্যারিয়ার নিয়ে দুশ্চিন্তা",
+    "ভবিষ্যতে কী করব",
+    "ইন্টারভিউতে বাদ পড়েছি",
+    "I didn't get the job",
+    "I'm unemployed",
+    "What should I do after graduation?",
+    "I'm lost about my career"
+   ],
+   "test": [
+    "বিসিএস দিব নাকি বিদেশে যাব বুঝতে পারছি না",
+    "graduation shesh, kono interview call ashe na",
+    "I got rejected from another job"
+   ],
+   "replies": {
+    "bn": [
+     "ভবিষ্যৎ অনিশ্চিত লাগলে মন সবচেয়ে খারাপ দৃশ্যগুলো আগে দেখায়। পুরো জীবন একবারে ঠিক করতে হবে না — শুধু পরের এক ধাপ। এই সপ্তাহে একটা কাজ: আপনার আগ্রহের একটা ক্ষেত্রে কাজ করেন এমন একজনের সাথে ১০ মিনিট কথা বলুন। কোন দুটো পথ নিয়ে দ্বিধায় আছেন?",
+     "রিজেকশন খুব গায়ে লাগে, কিন্তু এটা আপনার মূল্যের রায় না — অনেক সময় শুধু সংখ্যার খেলা। একটা ছোট কাজ: সিভিতে একটা জিনিস আপডেট করুন, আর একটা নতুন জায়গায় আবেদন করুন। কোন ধরনের কাজ আপনার ভালো লাগে?"
+    ],
+    "banglish": [
+     "Future uncertain lagle mon sobcheye kharap scene gula age dekhay. Puro jibon ekbare thik korte hobe na — shudhu porer ek dhap. Ei shoptahe ekta kaj: tomar interest er ekta field e kaj kore emon karo sathe 10 minute kotha bolo. Kon duita poth niye confused acho?",
+     "Rejection khub gaye lage, kintu eta tomar value er rai na — onek somoy shudhu number er khela. Ekta choto kaj: CV te ekta jinish update koro, ar ekta notun jayga te apply koro. Kon dhoroner kaj tomar bhalo lage?"
+    ],
+    "en": [
+     "When the future feels uncertain, the mind shows the worst scenes first. You don't have to plan your whole life at once — just the next step. This week, try one thing: talk for 10 minutes with someone working in a field you're curious about. Which paths are you torn between?",
+     "Rejection stings, but it isn't a verdict on your worth — often it's partly a numbers game. One small step: update one thing on your CV and apply to one new place. What kind of work do you enjoy?"
+    ]
+   },
+   "final_test": [
+    "কোন সাবজেক্টে মাস্টার্স করব ঠিক করতে পারছি না",
+    "job market e kichu hocche na, voy lagche",
+    "I don't know what I'm doing with my life career-wise"
+   ],
+   "cues": [
+    "career",
+    "ক্যারিয়ার",
+    "job",
+    "চাকরি",
+    "chakri",
+    "future",
+    "ভবিষ্যৎ",
+    "ভবিষ্যত",
+    "bhobishshot",
+    "interview",
+    "ইন্টারভিউ",
+    "bcs",
+    "বিসিএস",
+    "graduation",
+    "unemploy",
+    "masters",
+    "মাস্টার্স",
+    "rejected",
+    "cv",
+    "বিদেশ"
+   ]
+  },
+  "bullying": {
+   "label": "Bullying / harassment",
+   "examples": [
+    "ক্লাসে সবাই আমাকে নিয়ে হাসাহাসি করে",
+    "আমাকে বুলি করে",
+    "অনলাইনে আমাকে নিয়ে বাজে কথা বলছে",
+    "কেউ আমাকে বিরক্ত করছে, ভয় লাগে",
+    "class e sobai amake niye hasahasi kore",
+    "amake bully kore",
+    "online e amake niye baje kotha bolche",
+    "ekjon amake harass korche",
+    "I'm being bullied at school",
+    "People make fun of me every day",
+    "Someone keeps harassing me online",
+    "My seniors rag me and I'm scared",
+    "amake niye moja kore",
+    "bully korche",
+    "troll korche",
+    "harassment hocche",
+    "ragging",
+    "আমাকে নিয়ে মজা করে",
+    "বুলি করছে",
+    "হয়রানি করছে",
+    "র‍্যাগিং হচ্ছে",
+    "They tease me",
+    "I'm being cyberbullied",
+    "Someone is stalking me online",
+    "They call me names"
+   ],
+   "test": [
+    "হোস্টেলে সিনিয়ররা খুব খারাপ ব্যবহার করে",
+    "amar chobi niye troll korche",
+    "A guy keeps sending me creepy messages"
+   ],
+   "replies": {
+    "bn": [
+     "কেউ আপনাকে বুলি বা হয়রানি করলে দোষ আপনার না — দোষ যে করছে তার। আপনি একা এটা সহ্য করবেন না। প্রমাণ রেখে দিন (স্ক্রিনশট, তারিখ), আর একজন বিশ্বস্ত মানুষ — শিক্ষক, পরিবারের কেউ, বা প্রতিষ্ঠানের কর্তৃপক্ষকে জানান। আপনি কি এখন নিরাপদ আছেন?",
+     "প্রতিদিন হাসির পাত্র হওয়া খুব কষ্টের আর অপমানজনক। অনলাইনে হলে ব্লক আর রিপোর্ট করুন; বিপদ মনে হলে ৯৯৯-এ জানান। এটা কতদিন ধরে চলছে, আর কাকে বলা আপনার জন্য সবচেয়ে নিরাপদ মনে হয়?"
+    ],
+    "banglish": [
+     "Keu tomake bully ba harass korle dosh tomar na — dosh je korche tar. Tumi eka eta shojjo korbe na. Proman rekhe dao (screenshot, tarikh), ar ekjon trusted manush — teacher, family r keu, ba institution er authority ke janao. Tumi ki ekhon nirapod acho?",
+     "Protidin hasir patro hoya khub kosto er ar opomanjonok. Online e hole block ar report koro; bipod mone hole 999 e janao. Eta kotodin dhore cholche, ar kake bola tomar jonno sobcheye nirapod mone hoy?"
+    ],
+    "en": [
+     "If someone is bullying or harassing you, it's not your fault — it's theirs. You don't have to handle this alone. Keep evidence (screenshots, dates), and tell someone you trust — a teacher, a family member, or the institution's authorities. Are you safe right now?",
+     "Being mocked day after day is painful and humiliating. Online, block and report; if you ever feel in danger, call 999. How long has this been going on, and who would feel safest to tell?"
+    ]
+   },
+   "final_test": [
+    "গ্রুপ চ্যাটে সবাই আমাকে নিয়ে মিম বানায়",
+    "senior bhai ra ragging dey protidin",
+    "Someone made a fake account to mock me"
+   ],
+   "cues": [
+    "bully",
+    "বুলি",
+    "harass",
+    "হয়রানি",
+    "troll",
+    "ট্রল",
+    "ragging",
+    "র‍্যাগিং",
+    "tease",
+    "মজা করে",
+    "moja kore",
+    "হাসাহাসি",
+    "hasahasi",
+    "mock",
+    "fake account",
+    "stalk",
+    "মিম",
+    "meme",
+    "creepy",
+    "senior",
+    "সিনিয়র"
+   ]
+  },
+  "positive": {
+   "label": "Feeling better / good news",
+   "examples": [
+    "আজ মনটা ভালো",
+    "অনেক দিন পর ভালো লাগছে",
+    "পরীক্ষা ভালো হয়েছে",
+    "আজ একটা ভালো খবর পেয়েছি",
+    "ajke mon ta bhalo",
+    "onek din por bhalo lagche",
+    "exam bhalo hoise",
+    "ajke ekta good news peyechi",
+    "I'm feeling better today",
+    "Today was a good day",
+    "I passed my exam!",
+    "I finally feel a bit happier",
+    "bhalo achi",
+    "khub khushi",
+    "ajke valo din",
+    "valo lagche",
+    "ভালো আছি",
+    "খুব খুশি",
+    "আজ দিনটা ভালো গেছে",
+    "ভালো লাগছে আজ",
+    "I'm happy",
+    "I'm doing well",
+    "Feeling good today",
+    "Something great happened"
+   ],
+   "test": [
+    "আজ বন্ধুদের সাথে অনেক মজা করেছি",
+    "chakri ta peye gesi!",
+    "Things are finally looking up"
+   ],
+   "replies": {
+    "bn": [
+     "শুনে সত্যিই ভালো লাগলো! ভালো মুহূর্তগুলো একটু থেমে উপভোগ করা দরকার — মন এগুলো সহজে ভুলে যায়। আজ কী এমন হলো যেটা ভালো লাগার কারণ? চাইলে মুড পাতায় আজকের দিনটা লিখে রাখতে পারেন।",
+     "দারুণ খবর! এই ভালো লাগাটার পেছনে আপনার নিজের কোন চেষ্টা কাজ করেছে? সেটা মনে রাখলে কঠিন দিনে কাজে লাগবে।"
+    ],
+    "banglish": [
+     "Shune shotti bhalo laglo! Bhalo muhurto gula ektu theme enjoy kora dorkar — mon egula shohoje bhule jay. Ajke ki emon holo jeta bhalo lagar karon? Chaile Mood page e ajker din ta likhe rakhte paro.",
+     "Darun khobor! Ei bhalo laga tar pechone tomar nijer kon chesta kaj korse? Sheta mone rakhle kothin din e kaje lagbe."
+    ],
+    "en": [
+     "That's really good to hear! It's worth pausing to enjoy good moments — the mind forgets them easily. What happened that made today better? You could note it on the Mood page.",
+     "Great news! What effort of your own helped make this happen? Remembering it will help on harder days."
+    ]
+   },
+   "final_test": [
+    "আজ অনেকদিন পর মন খুলে হেসেছি",
+    "ajke din ta darun gelo",
+    "I finally got good news today"
+   ],
+   "cues": [
+    "happy",
+    "খুশি",
+    "khushi",
+    "great",
+    "darun",
+    "দারুণ",
+    "good news",
+    "ভালো খবর",
+    "better",
+    "ভালো আছি",
+    "bhalo achi",
+    "valo achi",
+    "ভালো লাগছে",
+    "bhalo lagche",
+    "valo lagche",
+    "passed",
+    "pash korechi",
+    "পাশ করেছি",
+    "হেসেছি",
+    "looking up",
+    "peye gesi",
+    "পেয়ে গেছি",
+    "মজা করেছি"
+   ]
+  },
+  "vent": {
+   "label": "Wants to talk / be heard",
+   "examples": [
+    "কারো সাথে একটু কথা বলতে চাই",
+    "শুধু কেউ শুনুক",
+    "মনের কথা বলার কেউ নেই",
+    "একটু কথা বলা যাবে?",
+    "karo sathe ektu kotha bolte chai",
+    "shudhu keu shunuk",
+    "moner kotha bolar keu nai",
+    "ektu kotha bola jabe?",
+    "vent korte chai",
+    "I just want to talk",
+    "Can you just listen?",
+    "I need to get something off my chest",
+    "I don't need advice, I just need to vent",
+    "shono",
+    "kotha ache",
+    "kichu bolar chilo",
+    "ektu shunbe?",
+    "mon ta halka korte chai",
+    "শোনো",
+    "কিছু বলার আছে",
+    "একটু শুনবে?",
+    "মনটা হালকা করতে চাই",
+    "Can I talk?",
+    "I need to talk to someone",
+    "Just listen please",
+    "I need to let it out"
+   ],
+   "test": [
+    "আজ অনেক কিছু জমে আছে, বলতে চাই",
+    "kichu kotha bolte chai, shunbe?",
+    "Can I just rant for a bit?"
+   ],
+   "replies": {
+    "bn": [
+     "অবশ্যই, আমি শুনছি। যত সময় লাগে নিন, যেভাবে ইচ্ছা বলুন — কোনো পরামর্শ দেব না যদি না আপনি চান। কোথা থেকে শুরু করবেন?",
+     "আমি আছি। মনের মধ্যে জমে থাকা কথা বের করে দিলে অনেক সময় একটু হালকা লাগে। যা মনে আসে, সেখান থেকেই শুরু করুন।"
+    ],
+    "banglish": [
+     "Obosshoi, ami shunchi. Joto somoy lage nao, jevabe iccha bolo — kono advice dibo na jodi na tumi chao. Kotha theke shuru korbe?",
+     "Ami achi. Moner moddhe jome thaka kotha ber kore dile onek somoy ektu halka lage. Ja mone ashe, shekhan thekei shuru koro."
+    ],
+    "en": [
+     "Of course — I'm listening. Take as long as you need and say it however you like. I won't give advice unless you ask. Where would you like to start?",
+     "I'm here. Letting out what's been building up often makes it a little lighter. Start wherever it comes."
+    ]
+   },
+   "final_test": [
+    "শুধু শুনবে? পরামর্শ লাগবে না",
+    "ektu mon khule kotha bolte chai",
+    "I need someone to just hear me out"
+   ],
+   "cues": [
+    "vent",
+    "rant",
+    "শোনো",
+    "shono",
+    "শুনবে",
+    "shunbe",
+    "listen",
+    "talk",
+    "কথা বলতে চাই",
+    "kotha bolte chai",
+    "let it out",
+    "hear me",
+    "মন খুলে",
+    "mon khule",
+    "হালকা করতে",
+    "halka korte",
+    "জমে আছে"
+   ]
+  },
+  "about_noor": {
+   "label": "About Noor / privacy question",
+   "examples": [
+    "তুমি কে?",
+    "তুমি কি মানুষ না রোবট?",
+    "আমার কথা কি কেউ পড়ে?",
+    "এটা কি ফ্রি?",
+    "tumi ke?",
+    "tumi ki manush?",
+    "amar kotha ki keu pore?",
+    "eta ki free?",
+    "amar chat ki save hoy?",
+    "Who are you?",
+    "Are you a real person?",
+    "Is this private?",
+    "Does anyone read my messages?",
+    "tumi ki robot",
+    "tumi ki AI",
+    "data kothay jay",
+    "keu ki dekhte pabe",
+    "তুমি কি এআই?",
+    "আমার তথ্য কোথায় যায়?",
+    "কেউ কি দেখতে পাবে?",
+    "তুমি কিভাবে কাজ করো?",
+    "Are you AI?",
+    "Where is my data stored?",
+    "Who made you?",
+    "How does this work?"
+   ],
+   "test": [
+    "তুমি কি সত্যি থেরাপিস্ট?",
+    "noor ki AI?",
+    "Can my parents see what I write here?"
+   ],
+   "replies": {
+    "bn": [
+     "আমি নূর — একটা AI সঙ্গী, মানুষ বা থেরাপিস্ট নই। এখানে নাম বা অ্যাকাউন্ট লাগে না, আর আমাদের সার্ভার আপনার কথা সংরক্ষণ করে না। চাইলে চ্যাট লক দিয়ে কথাগুলো এনক্রিপ্ট করে শুধু এই ডিভাইসে রাখতে পারেন। কী নিয়ে কথা বলতে চান?",
+     "ভালো প্রশ্ন। আমি একটা AI, তাই ভুল করতে পারি, আর জরুরি অবস্থায় আমি যথেষ্ট না — তখন হেল্পলাইন বা ৯৯৯। কথা বলার জন্য, একটু শান্ত হওয়ার জন্য, আর ছোট পদক্ষেপ খুঁজতে আমি আছি।"
+    ],
+    "banglish": [
+     "Ami Noor — ekta AI companion, manush ba therapist na. Ekhane naam ba account lage na, ar amader server tomar kotha save kore na. Chaile chat lock diye kotha gula encrypt kore shudhu ei device e rakhte paro. Ki niye kotha bolte chao?",
+     "Bhalo proshno. Ami ekta AI, tai bhul korte pari, ar emergency te ami jothesto na — tokhon helpline ba 999. Kotha bolar jonno, ektu shanto howar jonno, ar choto step khujte ami achi."
+    ],
+    "en": [
+     "I'm Noor — an AI companion, not a person or a therapist. No name or account is needed, and our server doesn't store your conversation. If you like, the chat lock keeps your chats encrypted on this device only. What would you like to talk about?",
+     "Good question. I'm an AI, so I can get things wrong, and I'm not enough in an emergency — then it's helplines or 999. I'm here to talk, to help you calm down, and to find small next steps."
+    ]
+   },
+   "final_test": [
+    "তুমি কি আমার কথা কাউকে বলে দেবে?",
+    "tumi ki chatgpt?",
+    "Are my chats stored somewhere?"
+   ],
+   "cues": [
+    "who are you",
+    "তুমি কে",
+    "tumi ke",
+    "ai",
+    "এআই",
+    "robot",
+    "রোবট",
+    "chatgpt",
+    "therapist",
+    "থেরাপিস্ট",
+    "private",
+    "data",
+    "তথ্য",
+    "stored",
+    "save hoy",
+    "কেউ কি দেখ",
+    "keu ki dekh",
+    "read my",
+    "পড়ে",
+    "free",
+    "ফ্রি",
+    "how does this work",
+    "কিভাবে কাজ"
+   ]
+  },
+  "breathing_request": {
+   "label": "Wants a calming / breathing exercise",
+   "examples": [
+    "একটু শান্ত হতে চাই",
+    "শ্বাসের ব্যায়াম শেখাও",
+    "মাথা ঠান্ডা করার উপায় বলো",
+    "রিল্যাক্স করার কিছু বলো",
+    "ektu shanto hote chai",
+    "breathing exercise shikhao",
+    "matha thanda korar upay bolo",
+    "relax korar kichu bolo",
+    "Help me calm down",
+    "Can you teach me a breathing exercise?",
+    "I need to relax",
+    "How do I calm myself quickly?",
+    "shanto hote chai",
+    "relax korte chai",
+    "breathing kivabe kori",
+    "meditation shikhao",
+    "শান্ত হতে চাই",
+    "রিল্যাক্স করতে চাই",
+    "মেডিটেশন শেখাও",
+    "শ্বাস কীভাবে নেব",
+    "Teach me to meditate",
+    "I need to calm down now",
+    "Breathing exercise please",
+    "Help me relax"
+   ],
+   "test": [
+    "এখনই একটু রিল্যাক্স হওয়া দরকার",
+    "shash er exercise ta kivabe kori",
+    "Give me something to calm my nerves"
+   ],
+   "replies": {
+    "bn": [
+     "চলুন একসাথে করি — ৪-৭-৮ শ্বাস: নাক দিয়ে ৪ গুনে শ্বাস নিন, ৭ গুনে ধরে রাখুন, মুখ দিয়ে ৮ গুনে আস্তে ছাড়ুন। চারবার। চাইলে উপরের \"শ্বাস\" পাতায় গেলে একটা বৃত্ত আপনাকে গাইড করবে। শেষে বলবেন কেমন লাগলো?",
+     "একটা দ্রুত উপায়: কাঁধ কানের দিকে তুলে ৫ সেকেন্ড শক্ত করে রাখুন, তারপর ছেড়ে দিন। তিনবার। তারপর ধীরে লম্বা শ্বাস ছাড়ুন। শরীরের কোন জায়গায় টান সবচেয়ে বেশি টের পাচ্ছেন?"
+    ],
+    "banglish": [
+     "Cholo eksathe kori — 4-7-8 breathing: nak diye 4 gune shash nao, 7 gune dhore rakho, mukh diye 8 gune aste chharo. Char bar. Chaile upore \"Breathe\" page e gele ekta circle tomake guide korbe. Shese bolo kemon laglo?",
+     "Ekta quick upay: kandh kaner dike tule 5 second shokto kore rakho, tarpor chhere dao. Tin bar. Tarpor aste lomba shash chharo. Shorirer kon jayga te tan sobcheye beshi feel korcho?"
+    ],
+    "en": [
+     "Let's do it together — 4-7-8 breathing: in through your nose for 4, hold for 7, out slowly through your mouth for 8. Four rounds. The Breathe page has a circle that guides you if you like. How do you feel afterwards?",
+     "A quick one: lift your shoulders toward your ears and hold them tight for 5 seconds, then drop them. Three times. Then let out a long, slow breath. Where in your body do you notice the most tension?"
+    ]
+   },
+   "final_test": [
+    "মাথা গরম, একটু শান্ত হওয়ার উপায় দাও",
+    "kono relaxation technique bolo",
+    "Walk me through a calming exercise"
+   ],
+   "cues": [
+    "breath",
+    "শ্বাসের ব্যায়াম",
+    "calm",
+    "শান্ত",
+    "shanto",
+    "relax",
+    "রিল্যাক্স",
+    "meditat",
+    "মেডিটেশন",
+    "মাথা ঠান্ডা",
+    "matha thanda",
+    "exercise",
+    "technique",
+    "ব্যায়াম"
+   ]
+  }
+ },
+ "fallback": {
+  "replies": {
+   "bn": [
+    "আপনার কথা শুনলাম, ধন্যবাদ বলার জন্য। আরেকটু বলবেন — এই মুহূর্তে আপনার মনে সবচেয়ে বেশি কী চলছে?",
+    "বুঝতে চাই আপনার জন্য এখন কী সবচেয়ে কাজে লাগবে — শুধু কথা বলা, একটু শান্ত হওয়ার উপায়, নাকি কোনো সমস্যা নিয়ে ভাবা?"
+   ],
+   "banglish": [
+    "Tomar kotha shunlam, bolar jonno dhonnobad. Arektu bolbe — ei muhurte tomar mone sobcheye beshi ki cholche?",
+    "Bujhte chai tomar jonno ekhon ki sobcheye kaje lagbe — shudhu kotha bola, ektu shanto howar upay, naki kono problem niye bhaba?"
+   ],
+   "en": [
+    "Thank you for telling me. Could you say a little more — what's on your mind most right now?",
+    "I'd like to understand what would help most right now — just talking, a way to calm down, or thinking through a problem?"
+   ]
+  }
+ }
+}

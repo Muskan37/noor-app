@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Noor · সেটিংস · Settings{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>
+    <span class="bn">সেটিংস</span>
+    <span class="en">Settings</span>
+  </h1>
+  <p class="muted">
+    <span class="bn">সব পরিবর্তন আপনার ব্রাউজারেই সেভ হয়। সার্ভারে কিছু যায় না।</span>
+    <span class="en">All changes are saved in your browser. Nothing is sent to the server.</span>
+  </p>
+</section>
+
+<div class="card settings-card">
+  <h2 class="bn">পছন্দ</h2><h2 class="en">Preferences</h2>
+
+  <div class="form-row">
+    <label for="sLang" class="bn">ভাষা</label><label for="sLang" class="en">Language</label>
+    <select id="sLang" class="select" data-persist="language">
+      <option value="auto">Auto · স্বয়ংক্রিয়</option>
+      <option value="bn">বাংলা</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="sMode" class="bn">মুড</label><label for="sMode" class="en">Mode</label>
+    <select id="sMode" class="select" data-persist="mode">
+      <option value="holistic">Holistic · সম্পূর্ণ (science + optional faith)</option>
+      <option value="science">Science only · শুধু সায়েন্স</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="sFaith" class="bn">ধর্ম (ঐচ্ছিক)</label><label for="sFaith" class="en">Faith (optional)</label>
+    <select id="sFaith" class="select" data-persist="faith">
+      <option value="none">None · কোনোটাই নয়</option>
+      <option value="islam">Islam</option>
+      <option value="hinduism">Hinduism</option>
+      <option value="buddhism">Buddhism</option>
+      <option value="christianity">Christianity</option>
+    </select>
+    <p class="muted small">
+      <span class="bn">যেকোনো সময় বদলানো যায়। নাম বা ভাষা থেকে অনুমান করি না।</span>
+      <span class="en">Changeable any time. Never inferred from name or language.</span>
+    </p>
+  </div>
+
+  <div class="form-row">
+    <label for="sTheme" class="bn">থিম</label><label for="sTheme" class="en">Theme</label>
+    <select id="sTheme" class="select" data-persist="theme">
+      <option value="dark">Dark · গাঢ়</option>
+      <option value="light">Light · হালকা</option>
+      <option value="system">System · সিস্টেম</option>
+    </select>
+  </div>
+</div>
+
+<div class="card settings-card lock-card" id="chatLock">
+  <h2 class="bn">🔒 চ্যাট লক</h2><h2 class="en">🔒 Chat lock</h2>
+  <p class="muted">
+    <span class="bn">আপনার কথা এনক্রিপ্ট করে শুধু এই ডিভাইসে রাখা হয়। নতুন কথা সবসময় খোলা থাকে; আগের কথা খুলতে আপনার PIN বা প্যাটার্ন লাগে। আমরা (Noor-এর সার্ভার) এগুলো পড়তে পারি না।</span>
+    <span class="en">Your chats are encrypted and kept only on this device. A new chat is always open; previous chats need your PIN or pattern. We (Noor's server) cannot read them.</span>
+  </p>
+  <p class="lock-status" id="lockStatus"></p>
+  <div class="ex-actions">
+    <button class="btn btn-primary btn-sm" id="lockSetup" type="button"><span class="bn">লক সেট করুন</span><span class="en">Set a lock</span></button>
+    <button class="btn btn-ghost btn-sm" id="lockChange" type="button"><span class="bn">PIN/প্যাটার্ন বদলান</span><span class="en">Change PIN/pattern</span></button>
+    <button class="btn btn-ghost btn-sm danger" id="lockReset" type="button"><span class="bn">লক ও সব কথা মুছুন</span><span class="en">Remove lock + all chats</span></button>
+  </div>
+  <p class="muted small">
+    <span class="bn">PIN/প্যাটার্ন ভুলে গেলে কেউই (আমরাও না) কথাগুলো খুলতে পারবে না — তাই মনে রাখার মতো কিন্তু অনুমান-কঠিন কিছু বেছে নিন।</span>
+    <span class="en">If you forget it, nobody (not even us) can open the chats — pick something memorable but hard to guess.</span>
+  </p>
+</div>
+
+<div class="card settings-card danger-card">
+  <h2 class="bn">আপনার ডেটা</h2><h2 class="en">Your data</h2>
+  <p class="muted">
+    <span class="bn">আপনার সব কথা ও মুড রেকর্ড শুধু এই ব্রাউজারে আছে। এক ক্লিকে মুছে ফেলুন।</span>
+    <span class="en">All your chats and mood records live only in this browser. Wipe them in one click.</span>
+  </p>
+  <button class="btn btn-ghost danger" id="delChat">
+    <span class="bn">সব কথা মুছুন</span><span class="en">Delete all chats</span>
+  </button>
+  <button class="btn btn-ghost danger" id="delMood">
+    <span class="bn">সব মুড রেকর্ড মুছুন</span><span class="en">Delete all mood records</span>
+  </button>
+  <button class="btn btn-ghost danger" id="delAll">
+    <span class="bn">সব মুছুন (ডেটা ও পছন্দ)</span><span class="en">Delete everything (data + preferences)</span>
+  </button>
+  <p class="muted small" id="delStatus"></p>
+</div>
+
+<div class="card settings-card" id="llm">
+  <h2 class="bn">AI স্ট্যাটাস · বিল্ড</h2><h2 class="en">AI status · build info</h2>
+  <p id="buildInfo" class="muted small">যাচাই হচ্ছে… · checking…</p>
+  <div class="ex-actions" style="margin-top:.75rem;">
+    <button class="btn btn-primary btn-sm" id="llmTestBtn" type="button">
+      <span class="bn">LLM টেস্ট করুন</span><span class="en">Test the LLM</span>
+    </button>
+  </div>
+  <p id="llmTestResult" class="muted small" style="margin-top:.5rem;white-space:pre-wrap;"></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vault.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lockui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+<!-- Diagnostics moved to an external file so the Content-Security-Policy
+     can block all inline scripts. -->
+<script src="{{ url_for('static', filename='js/diagnostics.js') }}"></script>
+{% endblock %}
