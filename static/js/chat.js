@@ -59,7 +59,31 @@
     scrollBottom();
   }
 
-  function addBotMsg(replyText, passage) {
+  var REDUCED = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  // Reveal text word by word, like Noor is writing it. Long replies type
+  // faster so the whole reveal stays around 1.5–3.5 seconds.
+  async function typeInto(node, text) {
+    if (REDUCED) { node.textContent = text; return; }
+    var parts = text.split(/(\s+)/);          // keep the spaces/newlines
+    var words = parts.filter(function (p) { return p.trim(); }).length || 1;
+    var step = Math.max(18, Math.min(70, 2600 / words));
+    var shown = "";
+    for (var i = 0; i < parts.length; i++) {
+      shown += parts[i];
+      if (!parts[i].trim()) continue;
+      node.textContent = shown;
+      if (i % 4 === 0) scrollBottom();
+      var last = parts[i].slice(-1);
+      await wait(/[.!?।,—]/.test(last) ? step * 3 : step);   // pause at punctuation
+    }
+    node.textContent = text;
+    scrollBottom();
+  }
+
+  async function addBotMsg(replyText, passage, animate) {
     var row = document.createElement("div");
     row.className = "msg msg-bot";
     var avatar = document.createElement("div");
@@ -68,7 +92,19 @@
     var bubble = document.createElement("div");
     bubble.className = "msg-bubble";
     // replyText may contain \n\n — preserve via CSS white-space: pre-wrap.
-    bubble.textContent = replyText;
+    var textNode = document.createElement("span");
+    textNode.className = "msg-text";
+    bubble.appendChild(textNode);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    log.appendChild(row);
+    if (animate) {
+      bubble.classList.add("is-writing");
+      await typeInto(textNode, replyText);
+      bubble.classList.remove("is-writing");
+    } else {
+      textNode.textContent = replyText;
+    }
 
     if (passage) {
       var label = document.createElement("span");
@@ -84,9 +120,6 @@
       // The quote text is already in the reply (verified by the server).
       bubble.appendChild(cite);
     }
-    row.appendChild(avatar);
-    row.appendChild(bubble);
-    log.appendChild(row);
     scrollBottom();
   }
 
@@ -104,10 +137,49 @@
     banner.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  var THINK_STEPS = [
+    ["পড়ছি…", "Reading what you wrote…"],
+    ["বোঝার চেষ্টা করছি…", "Understanding how you feel…"],
+    ["উত্তর গুছিয়ে নিচ্ছি…", "Putting my thoughts together…"],
+  ];
+  var thinkRow = null, thinkTimer = null;
+
   function setTyping(on) {
-    if (!typing) return;
-    typing.hidden = !on;
-    if (on) scrollBottom();
+    if (typing) typing.hidden = true;          // old pill no longer used
+    if (on && !thinkRow) {
+      thinkRow = document.createElement("div");
+      thinkRow.className = "msg msg-bot msg-thinking";
+      thinkRow.setAttribute("role", "status");
+      var avatar = document.createElement("div");
+      avatar.className = "msg-avatar";
+      avatar.textContent = "🕊️";
+      var bubble = document.createElement("div");
+      bubble.className = "msg-bubble think-bubble";
+      var dots = document.createElement("span");
+      dots.className = "think-dots";
+      for (var d = 0; d < 3; d++) dots.appendChild(document.createElement("i"));
+      var label = document.createElement("span");
+      label.className = "think-label";
+      var bn = document.createElement("span"); bn.className = "bn";
+      var en = document.createElement("span"); en.className = "en";
+      label.appendChild(bn); label.appendChild(en);
+      bubble.appendChild(dots); bubble.appendChild(label);
+      thinkRow.appendChild(avatar); thinkRow.appendChild(bubble);
+      log.appendChild(thinkRow);
+      var i = 0;
+      var show = function () {
+        var st = THINK_STEPS[Math.min(i, THINK_STEPS.length - 1)];
+        label.classList.remove("swap"); void label.offsetWidth; label.classList.add("swap");
+        bn.textContent = st[0]; en.textContent = st[1];
+        i++;
+      };
+      show();
+      thinkTimer = setInterval(show, 900);
+      scrollBottom();
+    } else if (!on && thinkRow) {
+      clearInterval(thinkTimer); thinkTimer = null;
+      thinkRow.remove(); thinkRow = null;
+    }
   }
 
   function setLoading(on) {
@@ -144,6 +216,11 @@
       faith: store.get(store.KEYS.faith, "none"),
     };
 
+    // Noor "thinks" for a moment even when the server answers instantly:
+    // a little longer for longer messages, about 1.2–2.4 seconds.
+    var minThink = REDUCED ? 0 : Math.min(2400, 1200 + text.length * 12);
+    var started = Date.now();
+
     try {
       var resp = await fetch("/api/chat", {
         method: "POST",
@@ -151,10 +228,20 @@
         body: JSON.stringify(payload),
       });
       var data = await resp.json();
-      setLoading(false);
+
+      if (data.show_help) {
+        // Safety first: crisis help shows at once, with no thinking delay.
+        showCrisis(data.helplines || []);
+      } else {
+        var left = minThink - (Date.now() - started);
+        if (left > 0) await wait(left);
+      }
+      setTyping(false);
 
       var reply = data.reply || data.reply_en || data.reply_bn || "…";
-      addBotMsg(reply, data.used_passage || null);
+      await addBotMsg(reply, data.used_passage || null, !data.show_help);
+      setLoading(false);
+      input.focus();
       // Only server-signed replies are kept as "assistant" history; the
       // server ignores unsigned ones. Error/notice replies have no sig.
       if (data.sig) {
@@ -162,10 +249,6 @@
       }
       saveHistory();
       maybeNudge();
-
-      if (data.show_help) {
-        showCrisis(data.helplines || []);
-      }
     } catch (err) {
       setLoading(false);
       addBotMsg(
