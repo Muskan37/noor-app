@@ -24,7 +24,7 @@ import json
 import logging
 from typing import List, Dict, Optional
 from flask import current_app
-from . import intents
+from . import intents, dialogue
 
 log = logging.getLogger("noor.llm")
 
@@ -325,7 +325,8 @@ def _looks_bangla(text: str) -> bool:
 def _demo_reply(user_text: str, language: str, passage: Optional[Dict],
                 faith_label: Optional[str],
                 crisis_message: Optional[str],
-                turn_count: int = 0, topic=None) -> str:
+                turn_count: int = 0, topic=None,
+                history: Optional[List[Dict]] = None) -> str:
     """Rule-based warm reply when the LLM is unavailable.
 
     Structure mirrors the real AI:
@@ -343,7 +344,7 @@ def _demo_reply(user_text: str, language: str, passage: Optional[Dict],
         # In a crisis turn, no topic advice — just stay and ground.
         core = CRISIS_FOLLOWUP["bn" if bangla else "en"]
     else:
-        core = intents.fallback_reply(topic.intent, script, turn_count // 2)
+        core = dialogue.offline_reply(user_text, history or [], topic, script)
 
     parts = []
     if crisis_message:
@@ -395,7 +396,8 @@ def generate_reply(
 
     if demo_mode:
         reply = _demo_reply(user_text, language, passage, faith_label,
-                            crisis_message, turn_count=len(history), topic=topic)
+                            crisis_message, turn_count=len(history), topic=topic,
+                            history=history)
         return {"reply": reply, "source": "demo",
                 "used_passage": passage, "error": False}
 
@@ -406,7 +408,8 @@ def generate_reply(
     if text is None:
         # OpenAI failed — fall back to demo so the user is never left hanging.
         reply = _demo_reply(user_text, language, passage, faith_label,
-                            crisis_message, turn_count=len(history), topic=topic)
+                            crisis_message, turn_count=len(history), topic=topic,
+                            history=history)
         return {"reply": reply, "source": "demo-fallback",
                 "used_passage": passage, "error": False}
 

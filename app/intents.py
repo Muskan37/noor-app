@@ -53,6 +53,8 @@ nanu nani nana dadu dadi chacha khala mama mami bhaiya apa amma abba ammu abbu b
 mara gesen gelen geche gechi gesilo chilo chilam chilen hoilo hoise korlam korlo korsilam
 bollo bolse bolechi dekhlam dekhi dekhte khabo khaisi khete ghumabo ghumai uthi uthte bosi
 jachhi jacchi jaitesi aschi asbo ashbo thakbo thaki thake parlam parsi lagse laglo valoi bhaloi
+nijer nije nijeke upor rag raag boka dilo dilen bokse bokche mone hoise korse shobai sobaike karo
+keu kauke bujhina bujhtesi bujhchi parlam pari thik ase accha acha achha hmm haa ji
 """.split())
 
 
@@ -319,3 +321,13 @@ def fallback_reply(intent: str, script: str, turn: int = 0) -> str:
     block = (_data["intents"].get(intent) or _data["fallback"])["replies"]
     pool = block.get(script) or block.get("en")
     return pool[turn % len(pool)]
+
+
+def topic_replies(intent: str, script: str) -> list:
+    """All written replies for a topic in this script (empty if unknown)."""
+    _ensure_lexical()
+    if intent == "other":
+        block = _data["fallback"]["replies"]
+    else:
+        block = (_data["intents"].get(intent) or {}).get("replies") or {}
+    return list(block.get(script) or block.get("en") or [])

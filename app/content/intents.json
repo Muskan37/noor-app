@@ -308,7 +308,11 @@
     "Too much homework and deadlines",
     "My thesis is due and I'm behind",
     "I'm scared of my results",
-    "teacher shobar shamne boklo"
+    "teacher shobar shamne boklo",
+    "ajke class e kichu bujhi nai, sir boka dilo",
+    "ক্লাসে কিছু বুঝি না, স্যার সবার সামনে বকা দিলেন",
+    "teacher scolded me in front of everyone",
+    "kal viva, kichu pari na"
    ],
    "test": [
     "সামনের সপ্তাহে ফাইনাল, ভয়ে কিছু মাথায় ঢুকছে না",
@@ -364,7 +368,17 @@
     "semester",
     "সেমিস্টার",
     "grade",
-    "fail"
+    "fail",
+    "class",
+    "ক্লাস",
+    "sir",
+    "স্যার",
+    "teacher",
+    "টিচার",
+    "viva",
+    "ভাইভা",
+    "lecture",
+    "lab"
    ]
   },
   "loneliness": {

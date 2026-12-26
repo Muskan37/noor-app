@@ -1,0 +1,312 @@
+{
+  "_about": "Offline conversation (used when the AI key is missing or the AI is down). Noor never repeats a reply that is already in the conversation. Openers come from intents.json; these keep the talk going after the opener. {echo} is a short piece of the user's own words.",
+  "echo": {
+    "bn": [
+      "“{echo}” — শুনলাম। ",
+      "“{echo}” — এটা বলার জন্য ধন্যবাদ। ",
+      "বুঝলাম, “{echo}”। "
+    ],
+    "banglish": [
+      "\"{echo}\" — shunlam. ",
+      "\"{echo}\" — eta bolar jonno thanks. ",
+      "Bujhlam, \"{echo}\". "
+    ],
+    "en": [
+      "\"{echo}\" — I hear you. ",
+      "\"{echo}\" — thank you for saying that. ",
+      "I get it: \"{echo}\". "
+    ]
+  },
+  "topic": {
+    "study_stress": {
+      "bn": [
+        "পুরো সিলেবাস একসাথে মাথায় নিলে পাহাড়ের মতো লাগে। শুধু পরের ২৫ মিনিটে কোন একটা অংশ ধরা যায়, সেটা বেছে নিলে কেমন হয়?",
+        "পরীক্ষার ফল আপনার পুরো মূল্য ঠিক করে না, যদিও এখন তাই মনে হচ্ছে। কোন বিষয়টা নিয়ে সবচেয়ে বেশি ভয় লাগছে?"
+      ],
+      "banglish": [
+        "Puro syllabus ekshathe mathay nile pahar er moto lage. Shudhu porer 25 minute e kon ekta part dhora jay, sheta beche nile kemon hoy?",
+        "Exam er result tomar puro value thik kore na, jodio ekhon tai mone hocche. Kon subject ta niye sobcheye beshi bhoy lagche?"
+      ],
+      "en": [
+        "The whole syllabus at once feels like a mountain. What if you picked just one part to cover in the next 25 minutes?",
+        "An exam result doesn't decide your whole worth, even if it feels that way right now. Which subject scares you the most?"
+      ]
+    },
+    "anxiety": {
+      "bn": [
+        "দুশ্চিন্তা সাধারণত ভবিষ্যতের 'যদি' নিয়ে চলে। এই মুহূর্তে, আজকের দিনে, আসলে কোনটা আপনার হাতে আছে?",
+        "শরীরে কোথায় টেনশনটা সবচেয়ে বেশি টের পান — বুকে, পেটে, নাকি কাঁধে?"
+      ],
+      "banglish": [
+        "Tension sadharonoto future er 'jodi' niye chole. Ei muhurte, ajker dine, ashole konta tomar hate ache?",
+        "Shorire kothay tension ta sobcheye beshi feel koro — buke, pete, naki kadhe?"
+      ],
+      "en": [
+        "Worry usually lives in future 'what ifs'. Right now, today, what is actually in your hands?",
+        "Where do you feel the tension most in your body — chest, stomach, or shoulders?"
+      ]
+    },
+    "loneliness": {
+      "bn": [
+        "একা লাগা মানে আপনার মধ্যে কিছু ভুল আছে তা না — মানুষ সংযোগ চায়, এটা স্বাভাবিক। এমন কেউ আছেন, যাকে ছোট্ট একটা মেসেজ দেওয়া যায়, শুধু 'কেমন আছো'?",
+        "কখন একাকীত্বটা সবচেয়ে বেশি চেপে ধরে — রাতে, ছুটির দিনে, নাকি মানুষের ভিড়ের মধ্যেও?"
+      ],
+      "banglish": [
+        "Eka laga mane tomar moddhe kichu vul ache ta na — manush connection chay, eta normal. Emon keu ache, jake choto ekta message deya jay, shudhu 'kemon acho'?",
+        "Kokhon ekakitto ta sobcheye beshi chepe dhore — rate, chutir dine, naki manusher vir er moddheo?"
+      ],
+      "en": [
+        "Feeling lonely doesn't mean something is wrong with you — people need connection. Is there someone you could send a tiny 'how are you' to?",
+        "When does the loneliness hit hardest — at night, on days off, or even in a crowd?"
+      ]
+    },
+    "sadness": {
+      "bn": [
+        "মন খারাপ থাকলে সব কাজ ভারী লাগে, তাই আজ লক্ষ্যটা ছোট রাখি। একটা ছোট জিনিস — পানি খাওয়া, জানালা খোলা, ৫ মিনিট হাঁটা — কোনটা পারবেন?",
+        "এই মন খারাপটা কবে থেকে আছে? হঠাৎ এসেছে, নাকি অনেকদিন ধরে জমছে?"
+      ],
+      "banglish": [
+        "Mon kharap thakle shob kaj bhari lage, tai aj target ta choto rakhi. Ekta choto jinish — pani khawa, janala khola, 5 minute hata — konta parbe?",
+        "Ei mon kharap ta kobe theke ache? Hothat esheche, naki onekdin dhore jomche?"
+      ],
+      "en": [
+        "When you're low, everything feels heavy, so let's keep today small. One tiny thing — a glass of water, opening a window, a 5-minute walk — which could you do?",
+        "How long has this low feeling been around? Did it come suddenly, or has it been building for a while?"
+      ]
+    },
+    "sleep": {
+      "bn": [
+        "শুয়ে থেকে ঘুম না এলে উঠে আলো কমিয়ে কিছুক্ষণ শান্ত কিছু করা ভালো, বিছানায় জোর করে পড়ে থাকার চেয়ে। রাতে কোন চিন্তাটা সবচেয়ে বেশি ফিরে আসে?",
+        "ঘুমাতে যাওয়ার আগে মাথার চিন্তাগুলো কাগজে লিখে রাখলে মন কিছুটা হালকা হয় — 'কাল দেখব' বলে রেখে দেওয়া যায়। ঘুমের আগে ফোন কতক্ষণ হাতে থাকে?"
+      ],
+      "banglish": [
+        "Shuye theke ghum na ashle uthe light komiye kichukkhon shanto kichu kora bhalo, bichanay jor kore pore thakar cheye. Rate kon chinta ta sobcheye beshi fire ashe?",
+        "Ghumate jawar age mathar chinta gula kagoje likhe rakhle mon kichuta halka hoy — 'kal dekhbo' bole rekhe deya jay. Ghumer age phone koto khon hate thake?"
+      ],
+      "en": [
+        "If sleep won't come, it's better to get up, dim the lights and do something calm than to force it in bed. Which thought keeps coming back at night?",
+        "Writing your thoughts on paper before bed can lighten the mind — you can set them aside for tomorrow. How long is your phone in your hand before sleep?"
+      ]
+    },
+    "family": {
+      "bn": [
+        "পরিবারের মানুষদের সাথে কষ্ট হলে সেটা দ্বিগুণ লাগে, কারণ তাদের কাছেই তো আমরা বোঝাপড়া চাই। তারা যদি আপনার একটা কথা সত্যিই শুনত, কোন কথাটা শোনাতে চাইতেন?",
+        "বাসায় এমন কেউ আছেন — ভাই-বোন, কাজিন, কোনো আত্মীয় — যিনি আপনার দিকটা একটু বোঝেন?"
+      ],
+      "banglish": [
+        "Family r manush der sathe kosto hole sheta double lage, karon tader kachei to amra bujhapora chai. Tara jodi tomar ekta kotha shotti shunto, kon kotha ta shonate chaite?",
+        "Bashay emon keu ache — bhai-bon, cousin, kono attiyo — je tomar dik ta ektu bujhe?"
+      ],
+      "en": [
+        "Hurt from family hits twice as hard, because they're the ones we want to understand us. If they truly listened to one thing, what would you want them to hear?",
+        "Is there anyone at home — a sibling, a cousin, a relative — who understands your side a little?"
+      ]
+    },
+    "relationship": {
+      "bn": [
+        "কাউকে হারানো বা দূরত্ব তৈরি হলে মন বারবার পুরনো মুহূর্তে ফিরে যায় — এটা স্বাভাবিক। এখন সবচেয়ে বেশি কোনটা মিস করছেন, মানুষটাকে নাকি সেই অনুভূতিটাকে?",
+        "এই সম্পর্কে আপনি নিজের জন্য কী চেয়েছিলেন, যেটা পাননি?"
+      ],
+      "banglish": [
+        "Kauke harano ba durotto toiri hole mon barbar puran muhurte fire jay — eta normal. Ekhon sobcheye beshi konta miss korcho, manush ta ke naki shei feeling ta ke?",
+        "Ei relationship e tumi nijer jonno ki cheyechile, jeta paoni?"
+      ],
+      "en": [
+        "After a loss or distance, the mind keeps going back to old moments — that's normal. What do you miss most right now, the person or the feeling?",
+        "What did you want for yourself in this relationship that you didn't get?"
+      ]
+    },
+    "self_worth": {
+      "bn": [
+        "আপনি নিজের সাথে যেভাবে কথা বলছেন, একজন প্রিয় বন্ধুর সাথে কি কখনো এভাবে বলতেন? তাকে আপনি কী বলতেন?",
+        "এই 'আমি যথেষ্ট না' অনুভূতিটা প্রথম কবে মনে পড়ে? কারো কথা থেকে এসেছিল কি?"
+      ],
+      "banglish": [
+        "Tumi nijer sathe jebhabe kotha bolcho, ekjon priyo bondhur sathe ki kokhono ebhabe bolte? Take tumi ki bolte?",
+        "Ei 'ami jotheshto na' feeling ta prothom kobe mone pore? Karo kotha theke eshechilo ki?"
+      ],
+      "en": [
+        "Would you ever talk to a close friend the way you're talking to yourself? What would you say to them instead?",
+        "When do you first remember this 'I'm not enough' feeling? Did it come from someone's words?"
+      ]
+    },
+    "overthinking": {
+      "bn": [
+        "মাথার চিন্তাগুলো দুই ভাগ করি: কোনগুলো নিয়ে কিছু করা যায়, আর কোনগুলো আপনার হাতে নেই। এখন যেটা ঘুরছে, সেটা কোন ভাগে পড়ে?",
+        "চিন্তাটা একটা বাক্যে লিখলে কেমন দাঁড়ায়? অনেক সময় লিখলে সেটা মাথার ভেতরের চেয়ে ছোট দেখায়।"
+      ],
+      "banglish": [
+        "Mathar chinta gula dui bhag kori: kon gula niye kichu kora jay, r kon gula tomar hate nei. Ekhon jeta ghurche, sheta kon bhage pore?",
+        "Chinta ta ekta line e likhle kemon daray? Onek shomoy likhle sheta mathar bhitorer cheye choto dekhay."
+      ],
+      "en": [
+        "Let's sort the thoughts in two: the ones you can act on, and the ones outside your control. Which side does the one spinning now fall on?",
+        "What does the thought look like written as one sentence? It often looks smaller on paper than in your head."
+      ]
+    },
+    "burnout": {
+      "bn": [
+        "ক্লান্তি অনেক সময় অলসতা না, বরং অনেকদিন ধরে বেশি দেওয়ার ফল। শেষ কবে নিজের জন্য সত্যিকারের বিশ্রাম নিয়েছিলেন, কোনো অপরাধবোধ ছাড়া?",
+        "আপনার দিনের কোন কাজটা সবচেয়ে বেশি শক্তি টেনে নেয়? সেটা একটু কমানো বা ভাগ করা যায় কি?"
+      ],
+      "banglish": [
+        "Klanti onek shomoy olosota na, borong onekdin dhore beshi deyar fol. Shesh kobe nijer jonno shotti kar rest niyechile, kono guilt chara?",
+        "Tomar diner kon kaj ta sobcheye beshi energy tene ney? Sheta ektu komano ba bhag kora jay ki?"
+      ],
+      "en": [
+        "Exhaustion often isn't laziness — it's the result of giving too much for too long. When did you last truly rest, without guilt?",
+        "Which part of your day drains you most? Could it be reduced or shared a little?"
+      ]
+    },
+    "future_career": {
+      "bn": [
+        "ভবিষ্যৎ নিয়ে পুরো ছবিটা এখনই পরিষ্কার না হওয়াটা স্বাভাবিক। পরের এক মাসে কোন একটা ছোট পদক্ষেপ নেওয়া যায় — একটা কোর্স, একজনের সাথে কথা, একটা আবেদন?",
+        "অন্যদের প্রত্যাশা সরিয়ে রাখলে, আপনি নিজে আসলে কী করতে ভালোবাসেন?"
+      ],
+      "banglish": [
+        "Future niye puro chobi ta ekhoni clear na howa ta normal. Porer ek mashe kon ekta choto step neya jay — ekta course, ekjoner sathe kotha, ekta application?",
+        "Onnoder expectation shoriye rakhle, tumi nije ashole ki korte bhalobasho?"
+      ],
+      "en": [
+        "It's normal not to have the full picture of your future yet. What's one small step you could take this month — a course, a conversation, one application?",
+        "If you set other people's expectations aside, what do you actually love doing?"
+      ]
+    },
+    "vent": {
+      "bn": [
+        "আমি শুনছি — যত খুশি বলুন, কোনো তাড়া নেই। তারপর কী হলো?",
+        "এর মধ্যে কোন অংশটা আপনাকে সবচেয়ে বেশি কষ্ট দিচ্ছে?"
+      ],
+      "banglish": [
+        "Ami shunchi — joto khushi bolo, kono tara nei. Tarpor ki holo?",
+        "Er moddhe kon part ta tomake sobcheye beshi kosto dicche?"
+      ],
+      "en": [
+        "I'm listening — say as much as you like, there's no rush. What happened then?",
+        "Which part of this is hurting you the most?"
+      ]
+    },
+    "anger": {
+      "bn": [
+        "রাগ অনেক সময় জানিয়ে দেয় যে কোনো সীমা পার হয়েছে। এই ঘটনায় আপনার কোন জিনিসটা অসম্মানিত বা উপেক্ষিত মনে হয়েছে?",
+        "রাগটা এখন শরীরে কোথায় টের পাচ্ছেন? ১০ এর মধ্যে কত?"
+      ],
+      "banglish": [
+        "Rag onek shomoy janiye dey je kono shima par hoyeche. Ei ghotonay tomar kon jinish ta osomman ba ignore mone hoyeche?",
+        "Rag ta ekhon shorire kothay feel korcho? 10 er moddhe koto?"
+      ],
+      "en": [
+        "Anger often signals that a line was crossed. What in this felt disrespected or ignored?",
+        "Where do you feel the anger in your body right now? How strong, out of 10?"
+      ]
+    },
+    "grief": {
+      "bn": [
+        "শোকের কোনো নির্দিষ্ট সময় নেই, আর এর কোনো 'ঠিক' উপায়ও নেই। তাঁর কোন একটা স্মৃতি আপনার মনে সবচেয়ে বেশি আসে?",
+        "এই কষ্টটা কি আপনি কারো সাথে ভাগ করতে পেরেছেন, নাকি বেশিরভাগ একাই বয়ে বেড়াচ্ছেন?"
+      ],
+      "banglish": [
+        "Shok er kono nirdishto shomoy nei, r er kono 'thik' upay o nei. Tar kon ekta smriti tomar mone sobcheye beshi ashe?",
+        "Ei kosto ta ki tumi karo sathe share korte perecho, naki beshirbhag ekai boye berachcho?"
+      ],
+      "en": [
+        "Grief has no timeline and no 'right' way. Which memory of them comes to you most often?",
+        "Have you been able to share this pain with anyone, or are you carrying most of it alone?"
+      ]
+    }
+  },
+  "generic": {
+    "bn": [
+      "এটা শুনে বুঝতে পারছি আপনার ভেতরে অনেক কিছু চলছে। এর মধ্যে কোন অংশটা এখন সবচেয়ে ভারী লাগছে?",
+      "আপনি যা অনুভব করছেন তার একটা মানে আছে। এই অনুভূতিটা যদি একটা শব্দে বলতে হয়, কোন শব্দটা হবে?",
+      "আরেকটু বলবেন? কখন থেকে এমন লাগছে?",
+      "এই অবস্থায় আপনি এখন পর্যন্ত কী কী করে দেখেছেন? কোনটা একটু হলেও কাজে লেগেছে?",
+      "আপনি নিজের প্রতি একটু বেশিই কঠোর হচ্ছেন কিনা মনে হয়। এই মুহূর্তে আপনার সবচেয়ে বেশি কী দরকার — বোঝা পাওয়া, সমাধান, নাকি শুধু একটু বিশ্রাম?",
+      "এটা সহজ না, আর আপনি তবুও এখানে এসে বলছেন — এটাই একটা শক্তি। এখন যদি একটা জিনিস একটু বদলাতে পারতেন, কোনটা বদলাতেন?",
+      "আপনার পাশে এমন কেউ আছেন যিনি এই কথাগুলো জানেন?",
+      "কাল সকালে যদি একটু হালকা লাগত, সেটা কেমন দেখাত? কী আলাদা হতো?"
+    ],
+    "banglish": [
+      "Eta shune bujhte parchi tomar bhitore onek kichu cholche. Er moddhe kon part ta ekhon sobcheye bhari lagche?",
+      "Tumi ja feel korcho tar ekta mane ache. Ei feeling ta jodi ekta shobde bolte hoy, kon shobdo ta hobe?",
+      "Arektu bolbe? Kokhon theke emon lagche?",
+      "Ei obosthay tumi ekhon porjonto ki ki kore dekhecho? Konta ektu holeo kaje legeche?",
+      "Mone hocche tumi nijer proti ektu beshi kothor hocchho. Ei muhurte tomar sobcheye beshi ki dorkar — bujha paowa, solution, naki shudhu ektu rest?",
+      "Eta shohoj na, r tumi tobuo ekhane eshe bolcho — etai ekta shokti. Ekhon jodi ekta jinish ektu bodlate parte, konta bodlate?",
+      "Tomar pashe emon keu ache je ei kotha gula jane?",
+      "Kal shokale jodi ektu halka lagto, sheta kemon dekhato? Ki alada hoto?"
+    ],
+    "en": [
+      "It sounds like a lot is going on inside you. Which part feels heaviest right now?",
+      "What you're feeling makes sense. If you had to name it in one word, what would it be?",
+      "Could you tell me a bit more? Since when has it felt like this?",
+      "What have you tried so far? Did anything help, even a little?",
+      "I wonder if you're being a bit hard on yourself. What do you need most right now — to be understood, a solution, or just some rest?",
+      "This isn't easy, and you're still here talking about it — that takes strength. If you could change one small thing, what would it be?",
+      "Is there someone close to you who knows about this?",
+      "If tomorrow morning felt a little lighter, what would that look like? What would be different?"
+    ]
+  },
+  "tools": {
+    "bn": [
+      "একটু থেমে একসাথে শ্বাস নিই? উপরের মেনু থেকে Breathe পাতায় গিয়ে ১ মিনিট বক্স-ব্রিদিং করে দেখতে পারেন, তারপর ফিরে এসে বলবেন কেমন লাগল।",
+      "Exercises পাতায় ছোট ছোট গ্রাউন্ডিং আর জার্নালিং ব্যায়াম আছে। একটা করে দেখবেন? আমি এখানেই আছি।",
+      "আজকের মুড Mood পাতায় লিখে রাখতে পারেন — কয়েকদিন পর দেখবেন কোন দিনগুলো ভারী যায়, আর কেন।",
+      "চাইলে নিচের 'Summarize & next steps' বোতাম চাপুন — আমাদের কথার একটা সারাংশ আর ছোট পরের ধাপ বানিয়ে দেব।"
+    ],
+    "banglish": [
+      "Ektu theme ekshathe shash nei? Upore menu theke Breathe page e giye 1 minute box-breathing kore dekhte paro, tarpor fire eshe bolbe kemon laglo.",
+      "Exercises page e choto choto grounding r journaling exercise ache. Ekta kore dekhbe? Ami ekhanei achi.",
+      "Ajker mood Mood page e likhe rakhte paro — koyekdin por dekhbe kon din gula bhari jay, r keno.",
+      "Chaile niche 'Summarize & next steps' button chapo — amader kothar ekta summary r choto next step baniye dibo."
+    ],
+    "en": [
+      "Shall we pause and breathe together? Try one minute of box breathing on the Breathe page from the menu, then come back and tell me how it felt.",
+      "The Exercises page has short grounding and journaling exercises. Want to try one? I'll be right here.",
+      "You could log today's mood on the Mood page — in a few days you'll see which days feel heavy, and why.",
+      "If you like, press 'Summarize & next steps' below — I'll make a short summary of our talk and one small next step."
+    ]
+  },
+  "dont_know": {
+    "bn": [
+      "'জানি না' বলাটাও ঠিক আছে — অনেক সময় অনুভূতিগুলো এত জট পাকানো থাকে যে নাম দেওয়া কঠিন। শুধু এটুকু বলুন: এখন ভালো লাগছে, খারাপ, নাকি কেমন যেন ফাঁকা?",
+      "কোনো সমস্যা নেই, তাড়াহুড়োর কিছু নেই। আজকের দিনটা কেমন গেল, সেখান থেকে শুরু করি?"
+    ],
+    "banglish": [
+      "'Jani na' bola tao thik ache — onek shomoy feeling gula eto jot pakano thake je naam deya kothin. Shudhu etuku bolo: ekhon bhalo lagche, kharap, naki kemon jeno faka?",
+      "Kono problem nei, tarahuror kichu nei. Ajker din ta kemon gelo, shekhan theke shuru kori?"
+    ],
+    "en": [
+      "'I don't know' is okay too — sometimes feelings are so tangled they're hard to name. Just tell me this: do you feel okay, bad, or kind of empty right now?",
+      "No problem, there's no rush. Shall we start with how your day went?"
+    ]
+  },
+  "minimal": {
+    "bn": [
+      "আমি আছি। যখন ইচ্ছা হয়, এক লাইনে হলেও বলবেন কী মনে আসছে।",
+      "হুম, বুঝলাম। কথা বলতে ইচ্ছা না করলেও সমস্যা নেই — চাইলে একসাথে একটু শ্বাস নিতে পারি।"
+    ],
+    "banglish": [
+      "Ami achi. Jokhon icche hoy, ek line e holeo bolo ki mone ashche.",
+      "Hmm, bujhlam. Kotha bolte icche na korleo problem nei — chaile ekshathe ektu shash nite pari."
+    ],
+    "en": [
+      "I'm here. Whenever you feel like it, even one line about what's on your mind is enough.",
+      "Mm, okay. It's fine if you don't feel like talking — we could just breathe together for a bit."
+    ]
+  },
+  "closing": {
+    "bn": [
+      "আপনার সাথে কথা বলে ভালো লাগল। নিজের খেয়াল রাখবেন — আর যখনই দরকার, আমি এখানেই আছি। 🕊️",
+      "আজ যতটুকু বললেন, সেটাই অনেক। একটু বিশ্রাম নিন, আবার কথা হবে। 🕊️"
+    ],
+    "banglish": [
+      "Tomar sathe kotha bole bhalo laglo. Nijer kheyal rekho — r jokhoni dorkar, ami ekhanei achi. 🕊️",
+      "Aj jotuku bolle, setai onek. Ektu rest nao, abar kotha hobe. 🕊️"
+    ],
+    "en": [
+      "I'm glad we talked. Take care of yourself — and whenever you need, I'm right here. 🕊️",
+      "What you shared today is plenty. Get some rest, and we'll talk again. 🕊️"
+    ]
+  }
+}
