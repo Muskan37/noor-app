@@ -39,6 +39,23 @@
   </div>
   </details>
 
+  <!-- faith reflections: always visible, optional -->
+  <div class="faith-bar" id="faithBar" role="radiogroup" aria-label="Faith reflection · বিশ্বাস থেকে প্রতিফলন">
+    <span class="faith-bar-label">
+      <span class="bn">🤲 বিশ্বাস থেকে প্রতিফলন (ঐচ্ছিক):</span>
+      <span class="en">🤲 Faith reflection (optional):</span>
+    </span>
+    <button type="button" class="faith-chip" data-faith="none" role="radio"><span class="bn">কোনোটাই না</span><span class="en">None</span></button>
+    <button type="button" class="faith-chip" data-faith="islam" role="radio">☪️ <span class="bn">ইসলাম</span><span class="en">Islam</span></button>
+    <button type="button" class="faith-chip" data-faith="hinduism" role="radio">🕉️ <span class="bn">হিন্দু</span><span class="en">Hinduism</span></button>
+    <button type="button" class="faith-chip" data-faith="buddhism" role="radio">☸️ <span class="bn">বৌদ্ধ</span><span class="en">Buddhism</span></button>
+    <button type="button" class="faith-chip" data-faith="christianity" role="radio">✝️ <span class="bn">খ্রিস্টান</span><span class="en">Christianity</span></button>
+    <p class="faith-bar-note">
+      <span class="bn">Noor কখনো আপনার ধর্ম অনুমান করে না। বেছে নিলে উত্তরের শেষে যাচাই করা উৎস থেকে একটি আয়াত বা শ্লোক আসবে, সূত্রসহ।</span>
+      <span class="en">Noor never guesses your faith. If you choose one, a verified verse is added at the end of a reply, with its source.</span>
+    </p>
+  </div>
+
   <!-- crisis banner (hidden by default, shown when safety.show_help fires) -->
   <div class="crisis-banner" id="crisisBanner" hidden aria-live="assertive">
     <div class="crisis-banner-inner">

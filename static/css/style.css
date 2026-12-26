@@ -767,6 +767,26 @@ textarea.msg-input { resize: none; min-height: 52px; max-height: 180px; line-hei
 }
 @keyframes caret { 50% { opacity: 0; } }
 
+/* Faith reflection chooser on the chat page */
+.faith-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  padding: .7rem .9rem; border-radius: 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+}
+.faith-bar-label { font-size: .88rem; font-weight: 700; color: var(--text-soft); margin-right: .2rem; }
+.faith-chip {
+  padding: .35rem .8rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: .88rem;
+  color: var(--text); background: transparent; border: 1px solid var(--border);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.faith-chip:hover { border-color: var(--brand, #6FC2B4); }
+.faith-chip.is-on {
+  background: rgba(111,194,180,.18); border-color: var(--brand, #6FC2B4);
+  color: var(--brand, #6FC2B4); font-weight: 700;
+}
+.faith-bar-note { flex-basis: 100%; margin: .15rem 0 0; font-size: .8rem; color: var(--text-soft); }
+:root:not([data-lang="bn"]):not([data-lang="en"]) .faith-chip .en::before { content: " · "; }
+
 .suggestions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .suggestion {
   padding: .45rem .9rem; border-radius: 999px; cursor: pointer;

@@ -28,6 +28,30 @@
 
   if (!form || !input || !log) return;
 
+  // Faith chips <-> the Faith select in settings (same saved value).
+  (function faithBar() {
+    var bar = document.getElementById("faithBar");
+    var sel = document.getElementById("cFaith");
+    if (!bar) return;
+    function paint(v) {
+      bar.querySelectorAll(".faith-chip").forEach(function (b) {
+        var on = b.getAttribute("data-faith") === v;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    }
+    paint(store.get(store.KEYS.faith, "none"));
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest(".faith-chip");
+      if (!b) return;
+      var v = b.getAttribute("data-faith");
+      store.set(store.KEYS.faith, v);
+      if (sel) sel.value = v;
+      paint(v);
+    });
+    if (sel) sel.addEventListener("change", function () { paint(sel.value); });
+  })();
+
   // In-memory mirror of the history (sent to the server each turn).
   // Each item: { role: "user"|"assistant", content: "..." }
   var history = [];
@@ -106,7 +130,8 @@
       textNode.textContent = replyText;
     }
 
-    if (passage) {
+    // Skip the source line when the reply already ends with the citation.
+    if (passage && !(passage.citation && replyText.indexOf(passage.citation) !== -1)) {
       var label = document.createElement("span");
       label.className = "passage-label";
       var lang = (document.documentElement.getAttribute("data-lang") || "en");
