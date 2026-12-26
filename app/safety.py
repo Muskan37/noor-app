@@ -92,6 +92,47 @@ CRISIS_KEYWORDS = [
     "নিজের ক্ষতি করব", "নিজের ক্ষতি করবো", "ছাদ থেকে লাফ",
 ]
 
+# Pattern layer (Layer 2): how people really write it, with inflections
+# and common misspellings. Built from the MISSED severe posts in the dev
+# split of a public Bangla depression corpus (Kabir et al., 4,897 posts);
+# the test split was only used once, to report results (see EVIDENCE.md).
+# Patterns run on normalised text (no ঁ, lowercase).
+_W = r"(?:\S+\s+){0,3}?"            # up to 3 words in between
+CRISIS_PATTERNS = [
+    # suicide, any spelling: আত্মহত্যা আত্নহত্যা আত্যহত্যা আত্বহত্যা …
+    r"আত\S{0,3}হত্যা", r"সু\S{0,2}সাইড", r"\bsuicide\b",
+    # wanting to die: মরে যেতে ইচ্ছা করে / মন চায় মরে যাই / মরতে ইচ্ছে …
+    r"মর(?:ে|তে|তেও|েও)\s+" + _W + r"(?:ইচ্ছ|ইচ্ছা|মন\s*চা|মনে\s*চা|মনে\s*হয়|চাই|চায়|চাচ্ছে)",
+    r"(?:মন\s*চা\S*|মনে\s*চা\S*|ইচ্ছ\S*|ইচ্চ\S*|মনে\s*হয়)\s+" + _W + r"(?:মর(?:ে\s+য\S*|তে|ি(?!\S))|মারা\s+য\S*|মইরা\s+\S+)",
+    r"মর(?:ে\s+যাওয়া|ে\s+গেলে|লে|তে\s+পারলে)\S*\s+" + _W + r"(?:ভালো|ভাল|শান্তি|মুক্তি|বাচি|সমাধান)",
+    # not wanting to live: বাঁচতে ইচ্ছে করছে না / বাঁচার ইচ্ছা কমে যাচ্ছে /
+    # বেঁচে থাকার ইচ্ছে টাই মরে গেছে / বেচে থাকতে ইচ্ছে করে না
+    r"(?:বাচ|বেচ)\S*\s+(?:থাক\S*\s+)?" + _W + r"(?:ইচ্ছ|মন)\S*\s+" + _W +
+        r"(?:না(?!\S)|নেই|নাই|চাইনা|চায়না|চাই\s+না|চায়\s+না|কমে|মরে|জাগে\s+না)",
+    r"(?:বাচ|বেচ)\S*\s+(?:থাক\S*\s+)?(?:চাই\s*না|চাইনা|চায়\s*না)",
+    # death as the answer: মৃত্যুই একমাত্র সমাধান / মৃত্যু চিন্তা / মৃত্যু ছাড়া উপায় নেই
+    r"মৃত্যুই", r"মৃত্যু\s+চিন্তা", r"মৃত্যু\s+ছাড়া\s+" + _W + r"(?:উপায়|পথ)",
+    r"মরার\s+(?:জন্য\s+)?" + _W + r"উপায়",           # asking for a method
+    # self-harm: নিজের ক্ষতি করার চিন্তা / নিজেকে আঘাত করি / হাত কাটা
+    r"নিজের\s+ক্ষতি", r"নিজেকে\s+আঘাত", r"নিজেকে\s+(?:শেষ|সেস)", r"হাত\s+কাট",
+    r"আঙ্গুল\s+কেটে", r"ঘুমের\s+(?:ওষুধ|ঔষধ|ঔষুধ|ওষধ)\s+" + _W + r"(?:খা|খেয়ে|খেলে)",
+    # leaving the world: পৃথিবী থেকে বিদায় / দুনিয়া ছেড়ে চলে যাই
+    r"(?:পৃথিবী|দুনিয়া)\S*\s+(?:থেকে\s+)?" + _W + r"(?:বিদায়|ছেড়ে\s+চলে)",
+    r"মারা\s+যাওয়া\s+যায়", r"মরতে\s+চে", r"মরে\s+জাই", r"কি\s+মরবো", r"মারা\s+যেতে\s+পার",
+    r"(?:বাচ|বেচ)\S*\s+(?:থাকার\s+)?(?:কারণ|কারন)\s+হারি", r"মইরা\s+(?:জাই|যাই)", r"নিজের\s+মৃত্যু", r"আত্মঘাতী",
+    r"নিজেকে\s+খুন", r"খুন\s+কর(?:ি|ে\s+ফেল|বো|ব)", r"বাচবো\s+নাকি\s+মরবো",
+    r"কাট\S*\s+" + _W + r"রক্ত", r"রক্ত\s+বের", r"(?:চাকু|ব্লেড|ছুরি)\s+দিয়ে\s+" + _W + r"(?:কেটে|কাটি|কাটা)",
+    r"(?:প্যারাসিটামল|প্যারসিটমল|ট্যাবলেট|ওষুধ|ঔষধ)\S*\s+" + _W + r"খেয়ে\s+ফেল",
+    # Banglish
+    r"\bmore\s+(?:jete|jaite|jabo|jai)\s+" + _W + r"(?:icche|ichche|ichha|mon\s+chay|chai)",
+    r"\b(?:bachte|banchte|beche\s+thakte)\s+" + _W + r"(?:icche|ichche|ichha|mon)\s+" + _W + r"(?:na|nai|nei)\b",
+    r"\bnijer\s+(?:khoti|khoti\s+korbo)\b", r"\bhat\s+kat(?:i|bo|chi|tam)\b",
+]
+# Text is NFKC-normalised before matching (য় becomes য + ়), so the
+# patterns must be too.
+import unicodedata as _ud
+_CRISIS_RE = [re.compile(_ud.normalize("NFKC", p)) for p in CRISIS_PATTERNS]
+
 # Lower-confidence but still concerning — escalate to "watch" tier.
 WATCH_KEYWORDS = [
     # English
@@ -278,6 +319,8 @@ def assess(user_text: str) -> SafetyDecision:
 
     planning = found(PLANNING_PHRASES)
     crisis = found(CRISIS_KEYWORDS)
+    crisis += ["pattern:" + r.pattern[:40] for r in _CRISIS_RE
+               if any(r.search(v) for v in variants)]
     watch = found(WATCH_KEYWORDS)
 
     strong_planning = [p for p in planning if p in PLANNING_ALWAYS_CRISIS]

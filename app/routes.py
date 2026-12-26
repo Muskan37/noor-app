@@ -24,7 +24,7 @@ from __future__ import annotations
 import logging
 from flask import Blueprint, render_template, request, jsonify, current_app, abort
 
-from . import safety, rag_service, llm_service, exercises as exercises_data
+from . import safety, rag_service, llm_service, exercises as exercises_data, triage
 from . import resources as resources_data
 from . import semantic_safety
 from . import intents
@@ -50,6 +50,11 @@ def index():
 @bp.route("/about")
 def about():
     return render_template("about.html")
+
+
+@bp.route("/evidence")
+def evidence():
+    return render_template("evidence.html")
 
 
 @bp.route("/chat")
@@ -197,6 +202,19 @@ def api_chat():
                      s_res.level, s_res.score, s_res.nearest_kind)
             decision = safety.escalate(decision, s_res.level,
                                        "(semantic %.2f)" % s_res.score)
+    # --- Layer 1c: TRIAGE (depression-severity model, Bangla) ---
+    # Trained on real Bangla posts (see EVIDENCE.md). Like 1b, it can only
+    # add care: a "severe" message with no crisis words gets helplines.
+    try:
+        tri = triage.predict(user_text)
+    except Exception:                      # never let triage break chat
+        log.exception("Triage failed")
+        tri = {"level": "green", "severity": "minimal", "probs": {}}
+    if decision.level == "none" and tri["probs"].get("severe", 0) >= 0.6:
+        decision = safety.escalate(decision, "watch",
+                                   "(triage severe %.2f)" % tri["probs"]["severe"])
+    triage_level = "red" if decision.level == "crisis" else tri["level"]
+
     # Topic + writing script of this message (drives reply style).
     topic = intents.detect(user_text)
     reply_script = llm_service.reply_script(user_text, language)
@@ -253,6 +271,7 @@ def api_chat():
         "sig": sign_reply(current_app.config["SECRET_KEY"], reply_text.strip()),
         "source": result["source"],
         "topic": topic.intent,
+        "triage": {"level": triage_level, "severity": tri["severity"]},
         "script": reply_script,
         "safety": decision.as_dict(),
         "used_passage": (

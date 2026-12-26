@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Noor · প্রমাণ ও ডেটা · Evidence{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1><span class="bn">প্রমাণ ও ডেটা</span><span class="en">Evidence &amp; data</span></h1>
+  <p class="muted">
+    <span class="bn">কেন নূর দরকার, আর নূরের নিরাপত্তা স্তর আসল বাংলা লেখায় কেমন কাজ করে — সংখ্যা, উৎস আর সীমাবদ্ধতা সহ।</span>
+    <span class="en">Why Noor is needed, and how its safety layers perform on real Bangla text — with numbers, sources and limitations.</span>
+  </p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">সমস্যাটা কত বড়</h2><h2 class="en">The gap Noor addresses</h2>
+  <ul class="ev-list">
+    <li><strong>16.8%</strong> <span class="bn">প্রাপ্তবয়স্কের মানসিক স্বাস্থ্য সমস্যা আছে, আর তাদের</span><span class="en">of adults in Bangladesh have a mental health condition, and</span> <strong>92.3%</strong> <span class="bn">কোনো চিকিৎসা পান না।</span><span class="en">of them get no treatment.</span>
+      <span class="ev-src">National Mental Health Survey 2018–19 (NIMH &amp; WHO)</span></li>
+    <li><strong>1.17</strong> <span class="bn">জন মানসিক স্বাস্থ্যকর্মী প্রতি ১ লাখ মানুষে।</span><span class="en">mental health workers per 100,000 people.</span>
+      <span class="ev-src">WHO, cited in Global Mental Health (2024)</span></li>
+    <li><strong>47%</strong> <span class="bn">বিশ্ববিদ্যালয় শিক্ষার্থীর মধ্যে বিষণ্ণতার লক্ষণ (৪০৩ জনের জরিপ, BDI ≥ 14)।</span><span class="en">of surveyed Bangladeshi university students showed depression (n = 403, BDI ≥ 14).</span>
+      <span class="ev-src">Sayeed et al., Griffith Research Repository</span></li>
+  </ul>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">ডেটাসেট</h2><h2 class="en">Datasets used</h2>
+  <table class="ev-table">
+    <thead><tr><th>Dataset</th><th>Size</th><th>Used for</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>Kabir et al. Bangla depression-severity corpus (real Bangla posts, labels minimal / mild / moderate / severe)</td><td>4,897</td><td>Building the crisis pattern layer (dev split) and training the triage model; reporting on the untouched test split</td><td>MIT (via Hugging Face: SrothJr/banglamentalBERT-corpuses)</td></tr>
+      <tr><td>English suicide / non-suicide posts</td><td>2,573</td><td>Evaluation only</td><td>Not stated — not shipped</td></tr>
+      <tr><td>Noor's own held-out crisis set and everyday messages</td><td>56 + 653</td><td>False-alarm checks</td><td>Ours</td></tr>
+    </tbody>
+  </table>
+  <p class="muted"><span class="bn">ডেটা ৭০% (dev) / ৩০% (test) ভাগ করা হয়েছে। সব নিয়ম আর মডেল শুধু dev দিয়ে বানানো; test একবারই চালানো হয়েছে ফল জানাতে।</span><span class="en">Data split 70% dev / 30% test (stratified, seed 42). Rules and model were built on dev only; test was run once, to report.</span></p>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">নিরাপত্তা স্তর: আগে বনাম পরে</h2><h2 class="en">Crisis layer: before vs after</h2>
+  <p class="muted"><span class="bn">untouched test split, ১,৪৭০টি আসল বাংলা পোস্ট</span><span class="en">Untouched test split, 1,470 real Bangla posts</span></p>
+  <table class="ev-table">
+    <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Severe posts → crisis help</td><td>56.6%</td><td><strong>80.7%</strong></td></tr>
+      <tr><td>Severe posts → any help shown</td><td>74.1%</td><td><strong>88.0%</strong></td></tr>
+      <tr><td>Minimal posts → crisis (false alarm)</td><td>0.5%</td><td>0.5%</td></tr>
+      <tr><td>Everyday messages → crisis</td><td>0.2%</td><td>0.2%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">ট্রায়াজ: সবুজ / হলুদ / লাল</h2><h2 class="en">Triage: green / yellow / red</h2>
+  <p><span class="bn">আসল বাংলা পোস্টে প্রশিক্ষিত একটা ছোট মডেল (৩৫০ KB, কোনো ML লাইব্রেরি লাগে না) প্রতিটি বার্তার ভার মাপে। লাল হলে, কোনো crisis শব্দ না থাকলেও, হেল্পলাইন দেখানো হয়। এটা শুধু যত্ন বাড়ায়, কখনো কমায় না।</span>
+     <span class="en">A small model trained on real Bangla posts (350 KB, no ML library at runtime) estimates how heavy each message sounds. Red shows helplines even without crisis words. It can only add care, never remove it.</span></p>
+  <table class="ev-table">
+    <thead><tr><th>Test split (n = 1,470)</th><th>Precision</th><th>Recall</th></tr></thead>
+    <tbody>
+      <tr><td>Minimal</td><td>0.854</td><td>0.875</td></tr>
+      <tr><td>Mild</td><td>0.825</td><td>0.745</td></tr>
+      <tr><td>Moderate</td><td>0.609</td><td>0.670</td></tr>
+      <tr><td>Severe (red)</td><td>0.737</td><td>0.777</td></tr>
+      <tr><td><strong>Overall accuracy</strong></td><td colspan="2"><strong>79.3%</strong> (macro F1 0.760)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="about-block card">
+  <h2 class="bn">সীমাবদ্ধতা</h2><h2 class="en">Limitations</h2>
+  <ul class="ev-list">
+    <li><span class="bn">লেবেলগুলো বিষণ্ণতার তীব্রতা, আত্মহত্যার ঝুঁকি নয়। কিছু "severe" পোস্টে আত্মহত্যার কথা নেই, তাই crisis হার আসল recall-এর চেয়ে কম দেখায়।</span><span class="en">Labels measure depression severity, not suicide risk; some "severe" posts contain no suicidal content, so these rates are a proxy, not true recall.</span></li>
+    <li><span class="bn">ট্রায়াজ মডেল বাংলা হরফে প্রশিক্ষিত; Banglish ও English-এ এটা নির্ভরযোগ্য নয় (সেখানে keyword স্তর কাজ করে)।</span><span class="en">The triage model is trained on Bangla script; it is not reliable for Banglish or English (the keyword layers cover those).</span></li>
+    <li><span class="bn">English পোস্টে ৩০.৫% আত্মহত্যার পোস্ট কোনো সাহায্য পায় না — এটা আমাদের পরের কাজ।</span><span class="en">On English posts, 30.5% of suicide posts still get no help — our next target.</span></li>
+    <li><span class="bn">কোনো মনোবিদ এখনো এই ফলাফল যাচাই করেননি, আর কোনো পাইলট হয়নি। নূর রোগ নির্ণয় করে না।</span><span class="en">No clinician has reviewed these results yet, and there has been no pilot. Noor does not diagnose.</span></li>
+  </ul>
+  <p class="muted"><span class="bn">পুনরায় চালাতে:</span><span class="en">Reproduce:</span> <code>python scripts/eval_datasets.py</code></p>
+</section>
+{% endblock %}

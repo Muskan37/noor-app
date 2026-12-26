@@ -1130,3 +1130,11 @@ textarea.msg-input { resize: none; min-height: 52px; max-height: 180px; line-hei
   .aurora span, .particles { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Evidence page */
+.ev-list { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .55rem; }
+.ev-src { display: block; font-size: .8rem; color: var(--text-soft); }
+.ev-table { width: 100%; border-collapse: collapse; margin: .6rem 0; font-size: .92rem; }
+.ev-table th, .ev-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ev-table th { color: var(--text-soft); font-weight: 700; }
+@media (max-width: 640px) { .ev-table { font-size: .82rem; } }

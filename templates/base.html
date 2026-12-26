@@ -45,6 +45,7 @@
   ] -%}
   {%- set more_links = [
       ('noor.settings_page', 'settings', 'সেটিংস', 'Settings'),
+      ('noor.evidence', 'info', 'প্রমাণ ও ডেটা', 'Evidence'),
       ('noor.about', 'info', 'পরিচিতি', 'About'),
   ] -%}
 
@@ -71,7 +72,7 @@
             {{ icon(ic) }}<span class="bn">{{ bn }}</span><span class="en">{{ en }}</span></a></li>
           {% endfor %}
           <li class="menu-more">
-            <button type="button" class="menu-link more-btn{% if ep in ['noor.settings_page','noor.about'] %} active{% endif %}"
+            <button type="button" class="menu-link more-btn{% if ep in ['noor.settings_page','noor.about','noor.evidence'] %} active{% endif %}"
                     id="moreBtn" aria-expanded="false" aria-controls="moreMenu">
               <span class="bn">আরও</span><span class="en">More</span>{{ icon('more') }}
             </button>

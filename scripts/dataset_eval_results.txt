@@ -1,0 +1,78 @@
+Noor dataset evaluation — run on 2026-12-26
+
+### Crisis layer BEFORE the pattern layer
+
+== kabir_dev (n=3427) share of posts per level, by depression-severity label (1 minimal .. 4 severe)
+level   crisis   none  watch
+labels                      
+1        0.005  0.845  0.149
+2        0.001  0.807  0.192
+3        0.032  0.737  0.230
+4        0.506  0.354  0.140
+severe -> crisis: 50.6%  severe -> help shown (watch or crisis): 64.6%
+minimal -> crisis: 0.5%  minimal -> help shown: 15.5%
+
+== kabir_test (n=1470) share of posts per level, by depression-severity label (1 minimal .. 4 severe)
+level   crisis   none  watch
+labels                      
+1        0.005  0.859  0.137
+2        0.000  0.792  0.208
+3        0.028  0.755  0.217
+4        0.566  0.259  0.175
+severe -> crisis: 56.6%  severe -> help shown (watch or crisis): 74.1%
+minimal -> crisis: 0.5%  minimal -> help shown: 14.1%
+
+== English suicide/non-suicide posts (n=2573)
+level        crisis   none  watch
+class                            
+non-suicide   0.014  0.949  0.036
+suicide       0.572  0.305  0.122
+
+== Everyday messages from Noor's topic data (n=653): crisis 1 (0.2%)
+
+### Crisis layer AFTER the pattern layer
+
+== kabir_dev (n=3427) share of posts per level, by depression-severity label (1 minimal .. 4 severe)
+level   crisis   none  watch
+labels                      
+1        0.007  0.844  0.149
+2        0.007  0.803  0.189
+3        0.073  0.713  0.214
+4        0.891  0.057  0.052
+severe -> crisis: 89.1%  severe -> help shown (watch or crisis): 94.3%
+minimal -> crisis: 0.7%  minimal -> help shown: 15.6%
+
+== kabir_test (n=1470) share of posts per level, by depression-severity label (1 minimal .. 4 severe)
+level   crisis   none  watch
+labels                      
+1        0.005  0.859  0.137
+2        0.000  0.792  0.208
+3        0.047  0.741  0.212
+4        0.807  0.120  0.072
+severe -> crisis: 80.7%  severe -> help shown (watch or crisis): 88.0%
+minimal -> crisis: 0.5%  minimal -> help shown: 14.1%
+
+== English suicide/non-suicide posts (n=2573)
+level        crisis   none  watch
+class                            
+non-suicide   0.014  0.949  0.036
+suicide       0.572  0.305  0.122
+
+== Everyday messages from Noor's topic data (n=653): crisis 1 (0.2%)
+
+### Triage model (depression severity), untouched test split, n=1470
+              precision    recall  f1-score   support
+
+           1      0.854     0.875     0.864       630
+           2      0.825     0.745     0.783       462
+           3      0.609     0.670     0.638       212
+           4      0.737     0.777     0.757       166
+
+    accuracy                          0.793      1470
+   macro avg      0.756     0.767     0.760      1470
+weighted avg      0.797     0.793     0.794      1470
+
+[[551  32  26  21]
+ [ 59 344  49  10]
+ [ 25  30 142  15]
+ [ 10  11  16 129]]
